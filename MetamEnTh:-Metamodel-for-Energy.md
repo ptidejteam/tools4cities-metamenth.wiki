@@ -1,4 +1,4 @@
-MetamEnTh is an object-oriented metamodel that aims to model buildings and their mechanical, electrical and plumbing works to provide a vendor-agnostic representation of buildings and their systems. Buildings have various systems that work together to ensure optimal indoor condition and efficient energy consumption. MetamEnTh's goal is to model the energy entities and their relationships, and the data they generate to facility energy efficiency research work in buildings.  
+MetamEnTh is an object-oriented metamodel that aims to model buildings and their mechanical, electrical and plumbing (MEP) works to provide a vendor-agnostic representation of buildings and their systems. Buildings have various systems that work together to ensure optimal indoor condition and efficient energy consumption. MetamEnTh's goal is to model the energy entities and their relationships, and the data they generate to facility energy efficiency research work in buildings.  
 
 MetamEnTh has six packages as shown in Figure 1.0 below
 
