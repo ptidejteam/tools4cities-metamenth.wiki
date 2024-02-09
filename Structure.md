@@ -8,10 +8,19 @@ and for tracking occupancy within the buildings.
 Figure 1.0: MetamEnTh Structure, showing the various classes and their relationships
 
 ## Classes and Their Relationships
-All classes (entities) have auto-generated IDs (UID) to uniquely identify them.
+All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
 ### [Building](https://github.com/peteryefi/metamenth/blob/main/structure/building.py)
 The building class models different kinds of buildings with the following attributes and behaviours (methods).
+
+### Relationships
+* `Building` has **_one-to-many_** relationship with `WeatherStation`.
+* `Building` has **_one-to-many_** relationship with `OperationalSchedule`.
+* `Building` has **_one-to-many_** relationship with `Floor` and must have at least one `Floor`.
+* `Building` has **_one-to-many_** relationship with `Meter`.
+* `Building` has **_one-to-many_** relationship with `Zone`.
+* `Building` has **_one-to-one_** relationship with `Address`.
+* `Building` has **_one-to-one_** relationship with `Envelope`.
 
 #### Attributes
 * `construction_year`: `integer`, the year of construction of the building
@@ -27,7 +36,6 @@ The building class models different kinds of buildings with the following attrib
 * `weather_stations`: `List[WeatherStation] (optional)`, a list of weather stations (a class with additional attributes) a building has
 * `zones`: `List[Zone] (optional)`, a list of various zones (a class with additional attributes) in a building
 
-_NB: A `Building` must have at least one `Floor`._
 
 #### Behaviours (Methods)
 * `add_weather_station`: adds a weather station to the building
@@ -45,7 +53,9 @@ _NB: A `Building` must have at least one `Floor`._
 ### [Envelope](https://github.com/peteryefi/metamenth/blob/main/structure/envelope.py)
 This class defines a building's outer (and inner) covering with multiple `Covers`. 
 
+### Relationships
 An `Envelope` has a **_one-to-many_** relationship with `Cover`.
+
 #### Attributes
 * `covers`: `List[Cover]`, a list of covers (e.g., wall, roof) associated with the building.
 
@@ -56,6 +66,8 @@ An `Envelope` has a **_one-to-many_** relationship with `Cover`.
 
 ### [Cover](https://github.com/peteryefi/metamenth/blob/main/structure/cover.py)
 This class defines the cover that makes up the envelope of a building.
+
+### Relationships
 A `Cover` has a **_one-to-many_** relationship with `Layer`. 
 
 #### Attributes
@@ -69,6 +81,8 @@ A `Cover` has a **_one-to-many_** relationship with `Layer`.
 
 ### [Layer](https://github.com/peteryefi/metamenth/blob/main/structure/layer.py)
 This class defines a layer in the cover of a building.
+
+### Relationships
 A `Layer` has a **_one-to-one_** relationship with `Material`.
 
 #### Attributes
@@ -99,7 +113,10 @@ The `Material` class defines the material a layer in a building cover is made up
 
 
 ### [AbstractSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_space.py)
-This abstract class defines attributes and methods common to all space entities: `Floor`, `Room` and `OpenSpace`. All `AbstractSpace` have **_one-to-many_** relationships with `Zone` and `OperationalSchedule`. 
+This abstract class defines attributes and methods common to all space entities: `Floor`, `Room` and `OpenSpace`. 
+
+### Relationships
+* All `AbstractSpace` have **_one-to-many_** relationships with `Zone` and `OperationalSchedule`. 
 
 #### Attributes
 * `area`: `AbstractMeasure`, a value and measurement unit for the area of the space
@@ -115,7 +132,10 @@ This abstract class defines attributes and methods common to all space entities:
 
 ### [AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
 This class defines common properties (attributes) and behaviours that are common to spaces on a building floor.
-It inherits all the attributes and behaviours of `AbstractSpace`. All `AbstractFloorSpace` have **_one-to-many_** relationships with `AbstractFloorSpace` (a space on a floor can have another space as an adjacent space) and `AbstractTransducer`.
+It inherits all the attributes and behaviours of `AbstractSpace`. 
+
+### Relationships
+* All `AbstractFloorSpace` have **_one-to-many_** relationships with `AbstractFloorSpace` (a space on a floor can have another space as an adjacent space) and `AbstractTransducer`.
 
 #### Attributes
 * `area`: `AbstractMeasure`, representing the area of the floor space with a value of measurement unit
@@ -123,6 +143,7 @@ It inherits all the attributes and behaviours of `AbstractSpace`. All `AbstractF
 * `location`: `string (optional)`, the location of the floor space
 * `adjacent_spaces`: `List[AbstractFloorSpace] (optional)`, a list of adjacent floor spaces
 * `transducers`: `List[AbstractTransducer] (optional)`, a list of transducers associated with the floor space
+* `meter`: `Meter (optional)`, the meter in this space
 
 #### Behaviours (Methods)
 * `add_adjacent_space`: adds an adjacent floor space
@@ -132,7 +153,10 @@ It inherits all the attributes and behaviours of `AbstractSpace`. All `AbstractF
 * `__eq__`: checks if two floor spaces are equal based on their names
 
 ### [Floor](https://github.com/peteryefi/metamenth/blob/main/structure/floor.py)
-This class defines a building's floor. The `Floor` class inherits all the properties and behaviours from `AbstractSpace`. `Floor` has a **_one-to-many_** relationship with `Room` and a **_one-to-many_** relationship with `OpenSpace`.
+This class defines a building's floor. The `Floor` class inherits all the properties and behaviours from `AbstractSpace`. 
+
+### Relationships
+* `Floor` has a **_one-to-many_** relationship with `Room` and a **_one-to-many_** relationship with `OpenSpace`.
 
 #### Attributes
 * `description`: `string`, a description of the floor
@@ -156,12 +180,11 @@ _NB: A `Floor must have at least one `Room` or `OpenSpace.`_
 * `get_open_spaces`: Retrieves open spaces based on attribute values
 
 ### [Room](https://github.com/peteryefi/metamenth/blob/main/structure/room.py)
-`Room` defines a room on the `Floor` of a `Building`. `Room` inherits all the properties and behaviours of `AbstractFloorSpace`. `Room` has a **_one-to-one_** relationship with `Meter`. 
-
+`Room` defines a room on the `Floor` of a `Building`. `Room` inherits all the properties and behaviours of `AbstractFloorSpace`. 
+ 
 #### Attributes
 * `name`: `string`, the name of the room
 * `room_type`: `RoomType`, the type of the room
-* `meter`: `Meter (optional)`, the associated meter for the room
 
 #### Behaviours (Methods)
 * `__str__`: Returns a string representation of the room
