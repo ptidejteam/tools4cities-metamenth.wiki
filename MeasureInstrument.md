@@ -40,3 +40,14 @@ This class defines weather stations that measure the outdoor environment conditi
 * `__eq__`: Checks if two meters are equal based on their UID.
 * `__str__`: Returns a formatted string representing the meter.
 
+### [AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
+This class defines data that various `Meter` and `Sensor` record.
+
+#### Attributes
+* `value`: `float`, the numerical value measured by the meter.
+* `timestamp`: `datetime`, the timestamp when the measurement was taken.
+
+#### Behaviours (Methods)
+* `__str__()`: Returns a formatted string representing the meter reading.
+
+
