@@ -1,7 +1,7 @@
  `MeasureInstrument` models different meters and weather stations with various sensors that measure distinct phenomena. MetamEnTh establishes relationships between meters and diverse entities, encompassing buildings, floors, rooms, open spaces, and HVAC components. This relationship between meters and other entities enables the measurement of phenomena such as power and energy consumption associated with these entities. Weather stations are essential to measure the outdoor environment conditions surrounding buildings.
 
 ## Classes and Their Relationships
-Objects created from all classes have unique identifiers (UID) to identify them.
+All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
 ### [WeatherStation](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/weather_station.py)
 This class defines weather stations that measure the outdoor environment condition of buildings. 
@@ -41,7 +41,7 @@ This class defines weather stations that measure the outdoor environment conditi
 * `__str__`: Returns a formatted string representing the meter.
 
 ### [AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
-This class defines data that various `Meter` and `Sensor` record.
+This class defines data that various `Meter` and `Sensor` record. `Meter` and `Sensor` are `AbstractDataMeasure`. 
 
 #### Attributes
 * `value`: `float`, the numerical value measured by the meter.
@@ -49,5 +49,30 @@ This class defines data that various `Meter` and `Sensor` record.
 
 #### Behaviours (Methods)
 * `__str__()`: Returns a formatted string representing the meter reading.
+
+### [WeatherData](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/weather_data.py)
+`WeatherData` defines data recorded by `WeatherStation`.
+
+#### Attributes
+* `data`: `AbstractMeasure`, the binary measure (value and unit) of the weather data.
+* `timestamp`: `datetime`, the timestamp when the weather data was recorded.
+
+#### Behaviours (Methods)
+* `__str__()`: Returns a formatted string representation of the `WeatherData` instance.
+
+### [TriggerHistory](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/trigger_history.py)
+`TriggerHistory` defines data recorded when `Actuator` are triggered.
+
+#### Attributes
+* `trigger_type`: `TriggerType`, the type of trigger.
+* `value`: `float`, the value associated with the trigger (optional).
+* `timestamp`: `datetime`, the timestamp when the trigger occurred.
+
+#### Behaviours (Methods)
+* `__eq__(self, other)`: Compares two `TriggerHistory` instances for equality based on their UID.
+
+
+
+
 
 
