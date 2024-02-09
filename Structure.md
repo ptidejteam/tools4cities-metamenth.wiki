@@ -38,8 +38,48 @@ The building class models different kinds of buildings with the following attrib
 * `get_floor_by_uid`: searches for a floor by its unique identifier
 * `get_floors`: search for floors based on attribute values, e.g., {'number':2, 'floor_type': `FloorType.REGULAR`}
 
+### [Envelope](https://github.com/peteryefi/metamenth/blob/main/structure/envelope.py)
+This class defines a building's outer (and inner) covering with multiple `Covers`. 
+An `Envelope` has a **_one to many_** relationship with `Cover`
+#### Attributes
+* `covers`: `List[Cover]`, a list of covers (e.g., wall, roof) associated with the building.
+
+#### Behaviours (Methods)
+* `add_cover`: adds a cover to the building
+* `get_covers_by_uid`: retrieves a cover by its unique identifier
+* `get_covers`: retrieves covers based on specified attributes and their values
+
+### [Cover](https://github.com/peteryefi/metamenth/blob/main/structure/cover.py)
+This class defines the cover that makes up the envelope of a building.
+A `Cover` has a **_one to many_** relationship with `Layer` 
+
+#### Attributes
+* `cover_type`: `CoverType`, the type of building cover
+* `layers`: `List[Layer]`, a list of layers (e.g., external wall) in the building cover
+
+#### Behaviours (Methods)
+* `add_layer`: adds a layer (e.g., external wall) to the building cover
+* `get_layer_by_uid`: retrieves a layer by its unique identifier
+* `get_layers`: retrieves layers based on specified attributes and their values
+
+### [Layer](https://github.com/peteryefi/metamenth/blob/main/structure/layer.py)
+This class defines a layer in the cover of a building.
+A `Layer` has a **_one to one_** relationship with `Material`
+
+#### Attributes
+* `height`: `AbstractMeasure`, consisting of a value and unit of measurement (e.g., cm) for the height of the layer
+* `length`: `AbstractMeasure`, consisting of a value and unit of measurement (e.g., cm) for the length of the layer
+* `thickness`: `AbstractMeasure`, consisting of a value and unit of measurement (e.g., cm) for the thickness of the layer
+* `material`: `Material`, the material that makes up the layer
+* `has_vapour_barrier`: `bool`, indicates whether the layer has a vapour barrier
+* `has_air_barrier`: `bool`, indicates whether the layer has an air barrier
+
+#### Behaviours (Methods)
+* No specific methods provided.
+
+
 ### [AbstractSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_space.py)
-This abstract class defines attributes and methods that are common to all space entities: floors, rooms and open spaces.
+This abstract class defines attributes and methods common to all space entities: floors, rooms and open spaces.
 
 #### Attributes
 * `area`: `AbstractMeasure`, a value and measurement unit for the area of the space
@@ -52,3 +92,18 @@ This abstract class defines attributes and methods that are common to all space 
 * `remove_zone`: removes a zone from the space.
 * `add_schedule`: adds an operational schedule to the space.
 * `remove_schedule`: removes an operational schedule from the space.
+
+### [AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
+#### Attributes
+* `area`: `AbstractMeasure`, representing the area of the floor space with a value of measurement unit.
+* `name`: `string`, the name of the floor space.
+* `location`: `string (optional)`, the location of the floor space.
+* `adjacent_spaces`: `List[AbstractFloorSpace] (optional)`, a list of adjacent floor spaces.
+* `transducers`: `List[AbstractTransducer] (optional)`, a list of transducers associated with the floor space.
+
+#### Behaviours (Methods)
+* `add_adjacent_space`: adds an adjacent floor space.
+* `remove_adjacent_space`: removes an adjacent floor space.
+* `add_transducer`: adds a transducer to the floor space.
+* `remove_transducer`: removes a transducer from the floor space.
+* `__eq__`: checks if two floor spaces are equal based on their names.
