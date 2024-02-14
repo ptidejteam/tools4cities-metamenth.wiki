@@ -48,6 +48,8 @@ The building class models different kinds of buildings with the following attrib
 * `remove_floor`: removes a floor from the building
 * `get_floor_by_uid`: searches for a floor by its unique identifier
 * `get_floors`: search for floors based on attribute values, e.g., {'number':2, 'floor_type': `FloorType.REGULAR`}
+* `add_room`: adds a room to a building floor
+* `add_open_space`: adds an open space to a building floor
 
 
 ### [Envelope](https://github.com/peteryefi/metamenth/blob/main/structure/envelope.py)
