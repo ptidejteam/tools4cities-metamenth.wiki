@@ -35,6 +35,7 @@ The building class models different kinds of buildings with the following attrib
 * `meters`: `List[Meter] (optional)`, a list of meters (a class with additional attributes) in a building
 * `weather_stations`: `List[WeatherStation] (optional)`, a list of weather stations (a class with additional attributes) a building has
 * `zones`: `List[Zone] (optional)`, a list of various zones (a class with additional attributes) in a building
+* `track_state`: `bool (default is False)`, if set to true, keep tracks of value changes for building instance attributes
 
 
 #### Behaviours (Methods)
