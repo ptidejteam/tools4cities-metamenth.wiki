@@ -209,6 +209,9 @@ It inherits all the attributes and behaviours of `AbstractSpace`.
 ### [Floor](https://github.com/peteryefi/metamenth/blob/main/structure/floor.py)
 This class defines a building's floor. The `Floor` class inherits all the properties and behaviours from `AbstractSpace`. 
 
+### Parent Class
+[AbstractSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_space.py)
+
 ### Relationships
 * `Floor` has a **_one-to-many_** relationship with `Room` and a **_one-to-many_** relationship with `OpenSpace`.
 
@@ -218,39 +221,47 @@ This class defines a building's floor. The `Floor` class inherits all the proper
 * `floor_type`: `FloorType`, the type of floor
 * `open_spaces`: `List[OpenSpace]`, a list of open spaces on the floor
 * `rooms`: `List[Room]`, a list of rooms on the floor
+* `location`: [what word](https://what3words.com/) location of the floor
+* `height`: AbstractMeasure, the height of the floor
 
 _NB: A `Floor must have at least one `Room` or `OpenSpace.`_
 
 #### Behaviours (Methods)
-* `add_open_spaces`: Adds one or multiple OpenSpaces to the floor
-* `add_rooms`: Adds one or multiple rooms to the floor
-* `remove_open_space`: Removes an open space from the floor
-* `remove_room`: Removes a room from the floor
-* `get_open_space_by_uid`: Retrieves an open space given the UID
-* `get_room_by_uid`: Retrieves a room given the UID
-* `get_open_space_by_name`: Retrieves an open space given the name
-* `get_room_by_name`: Retrieves a room given the name
-* `get_rooms`: Retrieves rooms based on attribute values
-* `get_open_spaces`: Retrieves open spaces based on attribute values
+* `add_open_spaces(open_spaces: List['OpenSpace'])`: Adds one or multiple OpenSpaces to the floor
+* `add_rooms(rooms: List['Room'])`: Adds one or multiple rooms to the floor
+* `remove_open_space(open_space: OpenSpace)`: Removes an open space from the floor
+* `remove_room(room: Room)`: Removes a room from the floor
+* `get_open_space_by_uid(uid: str) -> OpenSpace`: Retrieves an open space given the UID
+* `get_room_by_uid(uid: str) -> Room`: Retrieves a room given the UID
+* `get_open_space_by_name(name: str) -> OpenSpace`: Retrieves an open space given the name
+* `get_room_by_name(name: str) -> Room`: Retrieves a room given the name
+* `get_rooms(search_term: Dict) -> [Room]`: Retrieves rooms based on attribute values
+* `get_open_spaces(search_term: Dict) -> [OpenSpace]`: Retrieves open spaces based on attribute values
 
 ### [Room](https://github.com/peteryefi/metamenth/blob/main/structure/room.py)
 `Room` defines a room on the `Floor` of a `Building`. `Room` inherits all the properties and behaviours of `AbstractFloorSpace`. 
- 
+
+### Parent Class
+[AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
+
 #### Attributes
 * `name`: `string`, the name of the room
 * `room_type`: `RoomType`, the type of the room
 
 #### Behaviours (Methods)
-* `__str__`: Returns a string representation of the room
+None.
 
 ### [OpenSpace](https://github.com/peteryefi/metamenth/blob/main/structure/open_space.py)
 `OpenSpace` defines open spaces e.g., corridor, on the `Floor` of a `Building`. `OpenSpace` inherits all the properties and behaviours of `AbstractFloorSpace`.
+
+### Parent Class
+[AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
 
 #### Attributes
 * `space_type`: `OpenSpaceType`, the type of open space
 
 #### Behaviours (Methods)
-* `__str__()`: Returns a string representation of the open space
+None
 
 
 
