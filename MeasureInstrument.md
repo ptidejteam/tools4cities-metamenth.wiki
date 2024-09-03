@@ -24,8 +24,10 @@ None
 
 ### [Meter](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/meter.py)
 `Meter` defines the various meters in different locations and entities of a `Building`. 
+
 #### Parent Class
-None
+[AbstractReader](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_reader.py)
+
 #### Relationships
 * Spaces of a floor (`AbstractFloorSpace`) have a **_one-to-one_** relationship with `Meter`. 
 * A `Building` can have **_multiple_** `Meter`.
@@ -51,7 +53,7 @@ None
 `MeterMeasure` defines data recorded by meters in a building.
 
 #### Parent Class
-`AbstractDataMeasure`
+[AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
 
 ### Relationships
 * `Meter` has a **_one-to-many_** relationship with `MeterMeasure`.
@@ -63,7 +65,7 @@ Same as `AbstractDataMeasure`.
 None
 
 ### [AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
-This class defines data that various `Meter` and `Sensor` record. `Meter` and `Sensor` are `AbstractDataMeasure`. 
+This class defines data that various `Meter` and `Sensor` record. [MeterMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/meter_measure.py) and [SensorData](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/sensor_data.py) are `AbstractDataMeasure`. 
 
 #### Parent Class
 None
@@ -99,7 +101,7 @@ None
 `TriggerHistory` defines data recorded when `Actuator` are triggered.
 
 #### Parent Class
-None
+[AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
 
 ### Relationships
 * `Actuator` has a **_one-to-many_** relationship with `TriggerHistory`.
@@ -116,7 +118,7 @@ None
 `SensorData` defines data recorded when `Sensor` in a built environment.
 
 #### Parent Class
-AbstractDataMeasure
+[AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
 
 ### Relationships
 * `Sensor` has a **_one-to-many_** relationship with `SensorData`.
