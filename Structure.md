@@ -74,6 +74,9 @@ None
 ### [Envelope](https://github.com/peteryefi/metamenth/blob/main/structure/envelope.py)
 This class defines a building's outer (and inner) covering with multiple `Covers`. 
 
+### Parent Class
+None
+
 ### Relationships
 An `Envelope` has a **_one-to-many_** relationship with `Cover`.
 
@@ -81,12 +84,15 @@ An `Envelope` has a **_one-to-many_** relationship with `Cover`.
 * `covers`: `List[Cover]`, a list of covers (e.g., wall, roof) associated with the building.
 
 #### Behaviours (Methods)
-* `add_cover`: adds a cover to the building
-* `get_covers_by_uid`: retrieves a cover by its unique identifier
-* `get_covers`: retrieves covers based on specified attributes and their values
+* `add_cover(cover: Cover)`: adds a cover to the building
+* `get_covers_by_uid(uid: str) -> Cover`: retrieves a cover by its unique identifier
+* `get_covers(search_terms: Dict) -> [Cover]`: retrieves covers based on specified attributes and their values
 
 ### [Cover](https://github.com/peteryefi/metamenth/blob/main/structure/cover.py)
 This class defines the cover that makes up the envelope of a building.
+
+### Parent Class
+None 
 
 ### Relationships
 A `Cover` has a **_one-to-many_** relationship with `Layer`. 
@@ -96,12 +102,15 @@ A `Cover` has a **_one-to-many_** relationship with `Layer`.
 * `layers`: `List[Layer]`, a list of layers (e.g., external wall) in the building cover
 
 #### Behaviours (Methods)
-* `add_layer`: adds a layer (e.g., external wall) to the building cover
-* `get_layer_by_uid`: retrieves a layer by its unique identifier
-* `get_layers`: retrieves layers based on specified attributes and their values
+* `add_layer(layer: Layer)`: adds a layer (e.g., external wall) to the building cover
+* `get_layer_by_uid(uid: str) -> Layer`: retrieves a layer by its unique identifier
+* `get_layers(search_terms: Dict) -> [Layer]`: retrieves layers based on specified attributes and their values
 
 ### [Layer](https://github.com/peteryefi/metamenth/blob/main/structure/layer.py)
 This class defines a layer in the cover of a building.
+
+### Parent Class
+None
 
 ### Relationships
 A `Layer` has a **_one-to-one_** relationship with `Material`.
@@ -120,6 +129,9 @@ A `Layer` has a **_one-to-one_** relationship with `Material`.
 ### [Material](https://github.com/peteryefi/metamenth/blob/main/structure/material.py)
 The `Material` class defines the material a layer in a building cover is made up of.
 
+### Parent Class
+None
+
 #### Attributes
 * `description`: `string`, a description of the material
 * `material_type`: `MaterialType`, the type of material
@@ -136,8 +148,12 @@ The `Material` class defines the material a layer in a building cover is made up
 ### [AbstractSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_space.py)
 This abstract class defines attributes and methods common to all space entities: `Floor`, `Room` and `OpenSpace`. 
 
+### Parent Class
+[AbstractZonalEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_zonal_entity.py)
+
 ### Relationships
-* All `AbstractSpace` have **_one-to-many_** relationships with `Zone` and `OperationalSchedule`. 
+* All `AbstractSpace` have **_one-to-many_** relationship with `Zone`. 
+* All `AbstractSpace` have **_one-to-one_** relationship with `SchedulableEntity`.
 
 #### Attributes
 * `area`: `AbstractMeasure`, a value and measurement unit for the area of the space
@@ -146,14 +162,15 @@ This abstract class defines attributes and methods common to all space entities:
 * `schedules`: `List[OperationalSchedule] (optional)`, a list of operational schedules for the space
 
 #### Behaviours (Methods)
-* `add_zone`: adds a zone to the space
-* `remove_zone`: removes a zone from the space
-* `add_schedule`: adds an operational schedule to the space
-* `remove_schedule`: removes an operational schedule from the space
+None. This class inherit methods from the parent class. 
 
 ### [AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
 This class defines common properties (attributes) and behaviours that are common to spaces on a building floor.
 It inherits all the attributes and behaviours of `AbstractSpace`. 
+
+### Parent Class
+[AbstractSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_space.py)
+[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
 
 ### Relationships
 * All `AbstractFloorSpace` have **_one-to-many_** relationships with `AbstractFloorSpace` (a space on a floor can have another space as an adjacent space) and `AbstractTransducer`.
@@ -165,13 +182,29 @@ It inherits all the attributes and behaviours of `AbstractSpace`.
 * `adjacent_spaces`: `List[AbstractFloorSpace] (optional)`, a list of adjacent floor spaces
 * `transducers`: `List[AbstractTransducer] (optional)`, a list of transducers associated with the floor space
 * `meter`: `Meter (optional)`, the meter in this space
+* `hvac_components`: `Union[List[AbstractHVACComponent], List[AbstractVentilationComponent]]`, the HVAC entities that are located within floor spaces
+* `energy_systems`: `[AbstractCommonEnergySystem]`, the energy systems that are located with floor spaces
 
 #### Behaviours (Methods)
-* `add_adjacent_space`: adds an adjacent floor space
-* `remove_adjacent_space`: removes an adjacent floor space
-* `add_transducer`: adds a transducer to the floor space
-* `remove_transducer`: removes a transducer from the floor space
-* `__eq__`: checks if two floor spaces are equal based on their names
+* `add_adjacent_space(adjacent_space: AbstractFloorSpace)`: adds an adjacent floor space
+* `remove_adjacent_space(adjacent_space: AbstractFloorSpace)`: removes an adjacent floor space
+* `add_transducer(new_transducer: AbstractTransducer)`: adds a transducer to the floor space
+* `remove_transducer(new_transducer: AbstractTransducer)`: removes a transducer from the floor space
+* `add_appliance(appliance: Appliance)`: adds an appliance to floor spaces, e.g., room
+* `remove_appliance(appliance: Appliance)`: removes an appliance from floor spaces
+* `add_hvac_component(hvac_component: Union[AbstractHVACComponent, AbstractVentilationComponent])`: adds an HVAC component to floor spaces
+* `remove_hvac_component(hvac_component: Union[AbstractHVACComponent, AbstractVentilationComponent])`: removes an HVAC component from floor spaces
+* `get_hvac_components(search_terms: Dict = None) -> Union[List[AbstractHVACComponent],
+    List[AbstractVentilationComponent]]`: searches for HVAC components in floor spaces based on attributes and their values
+* `get_adjacent_space_by_name(name: str) -> AbstractFloorSpace`: searches for adjacent spaces in floor spaces given the name
+* `get_adjacent_space_by_uid(uid: str) -> AbstractFloorSpace`: searchers for adjacent spaces in floor spaces given their unique identifier
+* `get_adjacent_spaces(search_terms: Dict = None) -> [AbstractFloorSpace]`: searches for adjacent spaces in floor spaces based on attributes and their values
+* `get_appliance_by_name(name: str) -> Appliance`: searches for an appliance in floor spaces given the name of the appliance
+* `get_appliance_by_uid(uid: str) -> Appliance`: searches for an appliance in floor spaces given the unique identifier of the appliance
+* `get_appliances(search_terms: Dict = None) -> [Appliance]`:  searches for appliances in floor spaces based on attributes and their values
+* `add_energy_system(self, energy_system: AbstractCommonEnergySystem)`: adds an energy system to floor spaces
+* `remove_energy_system(self, energy_system: AbstractCommonEnergySystem)`: removes an energy system from floor spaces
+* `get_energy_systems(self, search_terms: Dict = None) -> [AbstractCommonEnergySystem]`: searches for energy systems in floor spaces based on attributes and their values
 
 ### [Floor](https://github.com/peteryefi/metamenth/blob/main/structure/floor.py)
 This class defines a building's floor. The `Floor` class inherits all the properties and behaviours from `AbstractSpace`. 
