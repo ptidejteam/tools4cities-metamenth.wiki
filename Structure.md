@@ -18,14 +18,18 @@ All classes (entities) have auto-generated IDs (UID) to uniquely identify object
 ### [Building](https://github.com/peteryefi/metamenth/blob/main/structure/building.py)
 The building class models different kinds of buildings with the following attributes and behaviours (methods).
 
+### Parent class
+None
+
 ### Relationships
 * `Building` has **_one-to-many_** relationship with `WeatherStation`.
-* `Building` has **_one-to-many_** relationship with `OperationalSchedule`.
+* `Building` has **_one-to-one_** relationship with `SchedulableEntity`.
 * `Building` has **_one-to-many_** relationship with `Floor` and must have at least one `Floor`.
 * `Building` has **_one-to-many_** relationship with `Meter`.
 * `Building` has **_one-to-many_** relationship with `Zone`.
 * `Building` has **_one-to-one_** relationship with `Address`.
 * `Building` has **_one-to-one_** relationship with `Envelope`.
+* `Building` has **_one-to-many_** relationship with `BuildingControlSystem`.
 
 #### Attributes
 * `construction_year`: `integer`, the year of construction of the building
@@ -34,28 +38,37 @@ The building class models different kinds of buildings with the following attrib
 * `internal_mass`: `AbstractMeasure`, consisting of a value and unit of measurement for internal mass
 * `address`: `Address`, a class that defines the address of a building with additional attributes
 * `building_type`: `BuildingType`, a list (enumeration) of possible values of building types
-* `schedules`: `List[OperationalSchedule] (optional)`, a list of operational schedules (class with additional attributes) for the building
+* `schedulable_entity`: `SchedulableEntity (optional)`, an object that models the operational schedules of a building
 * `envelope`: `Envelope (optional)`, a class with additional attributes that define the envelope of a building
 * `floors`: `List[Floor]`, a list of floors (a class with additional attributes) of a building
 * `meters`: `List[Meter] (optional)`, a list of meters (a class with additional attributes) in a building
 * `weather_stations`: `List[WeatherStation] (optional)`, a list of weather stations (a class with additional attributes) a building has
-* `zones`: `List[Zone] (optional)`, a list of various zones (a class with additional attributes) in a building
+* `zones`: `List[Zone] (optional)`, a list of various zones (a class with additional attributes) in the building
+* `control_systems`: `List[BuildingControlSystem]` a list of control systems that the building have
 * `track_state`: `bool (default is False)`, if set to true, keep tracks of value changes for building instance attributes
 
 
 #### Behaviours (Methods)
-* `add_weather_station`: adds a weather station to the building
-* `remove_weather_station`: removes a weather station from the building
-* `add_meter`:  adds a meter to the building
-* `remove_meter`: removes a meter from the building
-* `add_schedule`:  adds an operational schedule to the building
-* `remove_schedule`: removes an operational schedule from the building
-* `add_floor`: adds a floor to the building
-* `remove_floor`: removes a floor from the building
-* `get_floor_by_uid`: searches for a floor by its unique identifier
-* `get_floors`: search for floors based on attribute values, e.g., {'number':2, 'floor_type': `FloorType.REGULAR`}
-* `add_room`: adds a room to a building floor
-* `add_open_space`: adds an open space to a building floor
+* `add_weather_station(weather_station: WeatherStation)`: adds a weather station to the building
+* `remove_weather_station(weather_station: WeatherStation)`: removes a weather station from the building
+* `add_meter(meter: AbstractReader)`:  adds a meter to the building
+* `remove_meter(meter: AbstractReader)`: removes a meter from the building
+* `add_floors(floors: List[Floor])`: adds a floor to the building
+* `remove_floor(floor: Floor)`: removes a floor from the building
+* `get_floor_by_uid(uid: str) -> Floor`: searches for a floor by its unique identifier
+* `get_floor_by_number(floor_number: int) -> Floor`: searches for a floor by its floor number
+* `get_floors(search_terms: Dict) -> [Floors]`: search for floors based on attribute values, e.g., {'number':2, 'floor_type': `FloorType.REGULAR`}
+* `get_weather_station_by_name(name: str) -> WeatherStation`: searches for a weather station by name
+* `get_weather_station_by_uid(uid: str) -> WeatherStation`: searches for a weather station by its unique identifier
+* `get_weather_stations(search_terms: Dict) -> [WeatherStation]`: searches for weather stations based on attribute values, e.g., {'name': 'WS 1'}
+* `get_meter_by_uid(uid: str) -> AbstractReader`: searches for a meter by its unique identifier
+* `get_meter_by_type(meter_type: MeterType) -> [AbstractReader]`: searches for meters based on the `meter_type` attribute
+* `get_meters(search_terms: Dict) -> [AbstractReader]`: searches for meters based on all meter attribute values, e.g., {'meter_type': MeterType.ELECTRICITY}
+* `get_zone_by_name(name: str) -> Zone`: searches for zone in a building given the name of the zone
+* `get_zone_by_uid(uid: str) -> Zone`: searches for zone in a building given the unique identifier of the zone
+* `get_zones(search_terms: Dict) -> Zone`: searches for zone in a building based on all zone attribute values, e.g., {'zone_type': ZoneType.HVAC}
+* `add_room(floor_uid: str, name: str, area: AbstractMeasure, room_type: RoomType, location: str)`: adds a room to a building floor
+* `add_open_space(floor_uid: str, name: str, area: AbstractMeasure, space_type: OpenSpaceType, location: str)`: adds an open space to a building floor
 
 
 ### [Envelope](https://github.com/peteryefi/metamenth/blob/main/structure/envelope.py)
