@@ -94,7 +94,7 @@ This models baseboard heaters in buildings.
 [AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
 
 #### Relationships
-Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., room) has *_one-to-many_* relationship with `AbstractVentilationComponent` (e.g., baseboard heater)
+Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., room) has **_one-to-many_** relationship with `AbstractVentilationComponent` (e.g., baseboard heater)
 
 #### Attributes
 * `heating_type`: `HeatingType`, the heating type of the baseboard heater, e.g., HYDRONIC
