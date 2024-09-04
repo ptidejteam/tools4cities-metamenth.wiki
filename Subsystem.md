@@ -8,7 +8,7 @@ Figure 1.0: MetamEnTh Subsystem, showing the various classes and their relations
 
 Figure 2.0: MetamEnTh Subsystem, showing classes and the methods they possess
 
-<img src="https://github.com/user-attachments/assets/3d614330-b9d2-4cda-b21a-c07b3b4b34bb" alt="MetamEnTh Appliance Subsystem")
+<img src="https://github.com/user-attachments/assets/3d614330-b9d2-4cda-b21a-c07b3b4b34bb" alt="MetamEnTh Appliance Subsystem" />
 
 Figure 3.0: MetamEnTh Appliance Subsystem class and its relationship with other classes
 
