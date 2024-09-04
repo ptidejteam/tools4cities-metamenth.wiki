@@ -22,16 +22,16 @@ All classes (entities) have auto-generated IDs (UID) to uniquely identify object
 This serves as the parent class for all subsystems. All subsystems inherit the attributes of this class. 
  
 #### Parent Class
-None.
+None
 
 #### Relationships
-None. 
+None 
 
 #### Attributes
 * `name`: `string`, the name of the subsystem, e.g., HVAC system
 
 #### Behaviours (Methods)
-None.
+None
 
 
 ### [BuildingControlSystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/building_control_system.py)
@@ -46,7 +46,7 @@ This class models various control systems in a building.
 * `hvac_system`: `HVACSystem`, the HVAC control system
 
 #### Behaviours (Methods)
-None.
+None
 
 ### [Appliance](https://github.com/peteryefi/metamenth/blob/main/subsystem/appliance.py)
 This class models appliances in a building. 
@@ -78,14 +78,14 @@ This serves as the parent class for all ventilation-related entities.
 [AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
 
 #### Relationships
-None.
+None
 
 #### Attributes
 * `name`: `string`, the name of the ventilation component
 * `operating_conditions`: `List[ContinuousMeasure]`, the operating conditions of the appliance
 
 #### Behaviours (Methods)
-None.
+None
 
 ### [BaseboardHeater](https://github.com/peteryefi/metamenth/blob/main/subsystem/baseboard_heater.py)
 This models baseboard heaters in buildings. 
@@ -99,6 +99,22 @@ Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., ro
 #### Attributes
 * `heating_type`: `HeatingType`, the heating type of the baseboard heater, e.g., HYDRONIC
 * `power_state`: `PowerState`, the power state of the baseboard heater, e.g., ON
+
+#### Behaviours (Methods)
+None
+
+### [HVACSystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_system.py)
+This models Heating, Ventilation, and Air-Conditioning (HVAC) systems in buildings. 
+
+#### Parent Classes
+None
+
+#### Relationships
+* `HVACSystem` has **_one-to-many_** relationship with `VentilationSystem`
+* `BuildingControlSystem` has **_one-to-one_** relationship with `HVACSystem`
+
+#### Attributes
+* `ventilation_systems`: `List[VentilationSystem]`, the ventilation systems of an HVAC system
 
 #### Behaviours (Methods)
 None.
