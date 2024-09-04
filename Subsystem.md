@@ -38,11 +38,34 @@ This class models various control systems in a building.
 [AbstractSubsystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_subsystem.py)
 
 #### Relationships
-* `BuildingControlSystme` has a **_one-to-one_** relationship with `HVACSystem`. 
+* `BuildingControlSystem` has a **_one-to-one_** relationship with `HVACSystem`. 
 
 #### Attributes
 * `hvac_system`: `HVACSystem`, the HVAC control system
 
 #### Behaviours (Methods)
 None.
+
+### [Appliance](https://github.com/peteryefi/metamenth/blob/main/subsystem/appliance.py)
+This class models appliances in a building. 
+
+#### Parent Classes
+[AbstractSubsystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_subsystem.py)
+[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+
+#### Relationships
+* `AbstractFloorSpace` has a **_one-to-many_** relationship with `Appliance`, e.g., a room can have multiple appliances
+* `Appliance` has one **_one-to-many_** relationship with `Transducer`, e.g., an appliance can have multiple sensors
+
+#### Attributes
+* `hvac_system`: `HVACSystem`, the HVAC control system
+* `appliance_category`: `ApplianceCategory`, the appliance category, e.g., home appliance.
+* `appliance_type` : `List[ApplianceType]`, the appliance type, e.g., photocopier
+* `manufacturer`: `string`, the manufacturer of the appliance
+* `consumption_capacity`: `AbstractMeasure`, the power consumption capacity of the appliance
+* `rated_device_measure`: `RatedDeviceMeasure`, the rated device measure of the appliance
+* `operating_conditions`: `List[ContinuousMeasure]`, the operating conditions of the appliance
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
 
