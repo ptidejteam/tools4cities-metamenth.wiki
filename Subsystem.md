@@ -71,3 +71,34 @@ This class models appliances in a building.
 #### Behaviours (Methods)
 Inherits methods from parent classes.
 
+### [AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
+This serves as the parent class for all ventilation-related entities. 
+
+#### Parent Classes
+[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+
+#### Relationships
+None.
+
+#### Attributes
+* `name`: `string`, the name of the ventilation component
+* `operating_conditions`: `List[ContinuousMeasure]`, the operating conditions of the appliance
+
+#### Behaviours (Methods)
+None.
+
+### [BaseboardHeater](https://github.com/peteryefi/metamenth/blob/main/subsystem/baseboard_heater.py)
+This models baseboard heaters in buildings. 
+
+#### Parent Classes
+[AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
+
+#### Relationships
+Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., room) has *_one-to-many_* relationship with `AbstractVentilationComponent` (e.g., baseboard heater)
+
+#### Attributes
+* `heating_type`: `HeatingType`, the heating type of the baseboard heater, e.g., HYDRONIC
+* `power_state`: `PowerState`, the power state of the baseboard heater, e.g., ON
+
+#### Behaviours (Methods)
+None.
