@@ -174,6 +174,11 @@ It inherits all the attributes and behaviours of `AbstractSpace`.
 
 ### Relationships
 * All `AbstractFloorSpace` have **_one-to-many_** relationships with `AbstractFloorSpace` (a space on a floor can have another space as an adjacent space) and `AbstractTransducer`.
+* `AbstractFloorSpace` has **_one-to-many_** relationship with `Appliance`.
+* `AbstractFloorSpace` has **_one-to-many_** relationship with `AbstractCommonEnergySystem`.
+* `AbstractFloorSpace` has **_one-to-many_** relationship with `AbstractVentilationSystem`.
+* `AbstractFloorSpace` has **_one-to-many_** relationship with `AbstractHVACComponent`.
+* `AbstractFloorSpace` has **_one-to-one_** relationship with `Meter`.
 
 #### Attributes
 * `area`: `AbstractMeasure`, representing the area of the floor space with a value of measurement unit
