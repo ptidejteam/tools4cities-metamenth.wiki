@@ -19,7 +19,7 @@ Figure 3.0: MetamEnTh Appliance Subsystem class and its relationship with other 
 All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
 ### [AbstractSubsystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_subsystem.py)
-This serves as the parent class for all subsystems. All subsystems inherit the attributes of this class. 
+This class serves as the parent class for all subsystems. All subsystems inherit the attributes of this class. 
  
 #### Parent Class
 None
@@ -49,7 +49,7 @@ This class models various control systems in a building.
 None
 
 ### [Appliance](https://github.com/peteryefi/metamenth/blob/main/subsystem/appliance.py)
-This class models appliances in a building. 
+The `Appliance` class of subsystem models appliances in a building. 
 
 #### Parent Classes
 [AbstractSubsystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_subsystem.py)
@@ -72,7 +72,7 @@ This class models appliances in a building.
 Inherits methods from parent classes.
 
 ### [AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
-This serves as the parent class for all ventilation-related entities. 
+This class serves as the parent class for all ventilation-related entities. 
 
 #### Parent Classes
 [AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
@@ -88,7 +88,7 @@ None
 None
 
 ### [BaseboardHeater](https://github.com/peteryefi/metamenth/blob/main/subsystem/baseboard_heater.py)
-This models baseboard heaters in buildings. 
+This class models baseboard heaters in buildings. 
 
 #### Parent Classes
 [AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
@@ -117,4 +117,53 @@ None
 * `ventilation_systems`: `List[VentilationSystem]`, the ventilation systems of an HVAC system
 
 #### Behaviours (Methods)
-None.
+None
+
+### [RadiantSlab](https://github.com/peteryefi/metamenth/blob/main/subsystem/radiant_slab.py)
+This class models radiant slabs used in some buildings to provide additional heating. 
+
+#### Parent Classes
+[AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
+
+#### Relationships
+* Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., room) has **_one-to-many_** relationship with `AbstractVentilationComponent` (e.g., radiant slabs)
+
+#### Attributes
+* `radiant_slab_type`: `RadiantSlabType`, the type of radiant slab, e.g., ELECTRIC
+
+#### Behaviours (Methods)
+None
+
+### [ThermalStorage](https://github.com/peteryefi/metamenth/blob/main/subsystem/thermal_storage.py)
+The `ThermalStorage` class models systems to store thermal energy in buildings. 
+
+#### Parent Classes
+[AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
+
+#### Relationships
+* Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., room) has **_one-to-many_** relationship with `AbstractVentilationComponent` (e.g., thermal storage)
+
+#### Attributes
+* Inherit attributes from parent classes 
+
+#### Behaviours (Methods)
+None
+
+### [VentilationSystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/ventilation_system.py)
+The `VentilationSystem` class models ventilation systems with air handling units (AHU). 
+
+#### Parent Classes
+None
+
+#### Relationships
+* `VentilationSystem` has **_one-to-one_** relationship with `Duct`
+* `VentilationSystem` has **_one-to-many_** relationship with `AbstractVentilationComponent`
+* `VentilationSystem` has **_one-to-many_** relationship with `Engine`
+
+#### Attributes
+* `ventilation_type`: `VentilationType`, the type of ventilation system, e.g., AHU 
+* `principal_duct`: `Duct`, the principal air duct of the ventilation system
+* `components`: `List[Union[AbstractVentilationComponent, Engine]]`, a list of entities, e.g., baseboard heaters, possessed by the ventilation system
+
+#### Behaviours (Methods)
+* `get_components(search_terms: Dict)`
