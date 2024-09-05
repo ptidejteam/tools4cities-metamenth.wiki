@@ -166,4 +166,6 @@ None
 * `components`: `List[Union[AbstractVentilationComponent, Engine]]`, a list of entities, e.g., baseboard heaters, possessed by the ventilation system
 
 #### Behaviours (Methods)
-* `get_components(search_terms: Dict)`
+* `get_components(search_terms: Dict) -> [Union[AbstractVentilationComponent, Engine]]`: searches for ventilation components in a ventilation system
+* `add_component(component: Union[AbstractVentilationComponent, Engine])`: adds a ventilation component to a ventilation system
+* `remove_component(component: Union[AbstractVentilationComponent, Engine])`: removes a ventilation component from a ventilation system
