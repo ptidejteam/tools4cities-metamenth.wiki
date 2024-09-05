@@ -171,7 +171,7 @@ None
 * `remove_component(component: Union[AbstractVentilationComponent, Engine])`: removes a ventilation component from a ventilation system
 
 ### [AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
-The `AbstractDuctConnectedComponent` is the parent class for all entities that can be connected to a ventilation duct.  
+The `AbstractDuctConnectedComponent` is the parent class for all entities connected to a ventilation duct.  
 
 #### Parent Classes
 [AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
@@ -185,3 +185,30 @@ Inherits relationships from the parent class
 
 #### Behaviours (Methods)
 * `add_duct(duct: Dict)`: adds ventilation duct to a ventilation component. This captures all the ventilation ducts a ventilation component is connected to
+
+### [AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+The `AbstractHVACComponent` is the parent class for all HVAC-related entities.  
+
+#### Parent Classes
+[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+
+#### Relationships
+* `AbstractHVACComponent` has **_one-to-one_** relationship with `SchedulableEntity`
+
+#### Attributes
+* `name`: `string`, the name of the HVAC component
+* `meter`: `AbstractReader (optional)`, a meter that may be installed on the HVAC component
+* `rated_device_meassure`: `RatedDeviceMeasure (optional)`, the rated device measure of the HVAC component
+* `schedulable_entity`: `SchedulableEntity`, models the various operational schedules of the HVAC component
+* `operating_conditions`: `List[ContinuousMeasure]`, the operating conditions of the HVAC component
+* `spaces`: `List[AbstractFloorSpace]`, the spaces, e.g., room, that contain or are serviced by the HVAC component
+* `status_measure`: `List[StatusMeasure]`, the power status of the HVAC component recorded over time
+
+#### Behaviours (Methods)
+* `add_spaces(space: [AbstractFloorSpace])`: adds spaces serviced by an HVAC component or the space that contains the HVAC component
+* `remove_spaces(space: AbstractFloorSpace)`: remove spaces from an HVAC component
+* `get_spaces(search_terms: Dict) -> [AbstractFloorSpace]`: searches for various spaces serviced by (or that contain) an HVAC component
+* `add_status_measure(status: StatusMeasure)`: records the power status of an HVAC component at a particular time
+* `remove_status_measure(status: StatusMeasure)`: removes the power status at a particular time from an HVAC component 
+* `get_status_measure(search_terms: Dict) -> [StatusMeasure]`: searches for power status data of an HVAC component based on attributes and their values
+* `get_status_measure_by_date(from: str, to: str) -> [StatusMeasure]`: searches for power status data of an HVAC component with date and time
