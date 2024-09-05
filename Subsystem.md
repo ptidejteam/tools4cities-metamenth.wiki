@@ -169,3 +169,19 @@ None
 * `get_components(search_terms: Dict) -> [Union[AbstractVentilationComponent, Engine]]`: searches for ventilation components in a ventilation system
 * `add_component(component: Union[AbstractVentilationComponent, Engine])`: adds a ventilation component to a ventilation system
 * `remove_component(component: Union[AbstractVentilationComponent, Engine])`: removes a ventilation component from a ventilation system
+
+### [AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+The `AbstractDuctConnectedComponent` is the parent class for all entities that can be connected to a ventilation duct.  
+
+#### Parent Classes
+[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+
+#### Relationships
+Inherits relationships from the parent class
+
+#### Attributes
+* `ducts`: `List[Duct]`, ventilation ducts that are connected to ventilation components
+* `vfd`: `VariableFrequencyDrive`, variable frequency drives that are installed on ventilation components
+
+#### Behaviours (Methods)
+* `add_duct(duct: Dict)`: adds ventilation duct to a ventilation component. This captures all the ventilation ducts a ventilation component is connected to
