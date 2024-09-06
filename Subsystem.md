@@ -212,3 +212,174 @@ The `AbstractHVACComponent` is the parent class for all HVAC-related entities.
 * `remove_status_measure(status: StatusMeasure)`: removes the power status at a particular time from an HVAC component 
 * `get_status_measure(search_terms: Dict) -> [StatusMeasure]`: searches for power status data of an HVAC component based on attributes and their values
 * `get_status_measure_by_date(from: str, to: str) -> [StatusMeasure]`: searches for power status data of an HVAC component with date and time
+
+
+### [AirVolumeBox](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/air_volume_box.py)
+The `AirVolumeBox` class models air volume boxes in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+* `AirVolumeBox` has **_one-to-many_** relationship with `Damper`
+
+#### Attributes
+* `air_volume_type`: `AirVolumeType`, the type of air volume box, e.g., VARIABLE_AIR_VOLUME
+* `inlet_dampers`: `List[Damper]`, inlet dampers that may be installed in an air volume box
+* `has_heating_capability`: `bool (default is False)`, indicates if the air volume box has heating capability
+* `has_cooling_capability`: `bool (default is False)`, indicates if the air volume box has cooling capability
+
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
+
+### [Boiler](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/boiler.py)
+The `Boiler` class models boilers that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `category`: `BoilerCategory`, the category of boiler, e.g., LPG
+* `power_state`: `PowerState`, the power state of the boiler, e.g., OFF
+
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
+
+### [Chiller](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/chiller.py)
+The `Chiller` class models chillers that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `chiller_type`: `ChillerType`, the type of chiller, e.g., WATER_COOLED
+* `power_state`: `PowerState`, the power state of the boiler, e.g., OFF
+
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
+
+### [CirculationPump](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/circulation_pump.py)
+The `CirculationPump` class models chillers that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `pump_type`: `CirculationPumpType`, the type of circulation pump, e.g., CENTRIFUGAL
+* `power_state`: `PowerState`, the power state of the boiler, e.g., OFF
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
+
+### [Compressor](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/compressor.py)
+The `Compressor` class models chillers that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `compressor_type`: `CompressorType`, the type of compressor, e.g., RECIPROCATING_HERMETIC
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
+
+### [Condenser](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/condenser.py)
+The `Compressor` class models chillers that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `refrigerant_type`: `RefrigerantType`, the type of refrigerant used in the condenser, e.g., R134A
+* `coil_mater`: `CoilMaterial`, the material used for the condenser coil, e.g., COPPER
+* `heat_transfer_area`: `AbstractMeasure`, the area of the heat transfer material of the condenser
+* `heat_transfer_coefficient`: `float (default is 0.0)`, the heat transfer coefficient of the condenser
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
+
+### [CoolingTower](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/cooling_tower.py)
+The `CoolingTower` class models cooling towers that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+Inherits attributes from parent classes
+
+#### Behaviours (Methods)
+Inherits methods from parent classes
+
+### [Damper](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/damper.py)
+The `Damper` class models dampers installed in ventilation ducts in buildings.  
+
+#### Parent Classes
+[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `damper_type`: `DamperType`, the type of damper, e.g., BASIC_MANUAL_VOLUME
+* `percentage_opened`: `float (default is 0.0)`, captures how wide the damper is opened
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
+
+### [Duct](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/duct.py)
+The `Duct` class models various ductwork in an HVAC system in buildings.  
+
+#### Parent Classes
+[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+[AbstractZonalEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_zonal_entity.py)
+
+#### Relationships
+* `Duct` has a **_one-to-many_** relationship with `HeatExchanger`
+* `Duct` has a **_one-to-many_** relationship with `Fan`
+* `Duct` has a **_one-to-many_** relationship with `Damper`
+* `Duct` has a **_one-to-many_** relationship with `AirVolumeBox`
+
+#### Attributes
+* `name`: `string`, the name of the ventilation duct
+* `duct_type`: `DuctType`, captures what substance flows through the duct, e.g., WATER_WITH_ANTI_FREEZE
+* `duct_sub_type`: `DuctSubType (optional)`, captures the type of substance indicated with the `duct_type` attribute, e.g., GLYCOL
+* `connections`: `DuctConnection`, an object that models other ducts and hvac components connected to a duct
+* `heat_exchangers`: `List[HeatExchanger], a list of heat exchangers installed in a ventilation duct
+* `fans`: `List[Fan], a list of fans installed in a ventilation duct
+* `dampers`: `List[Damper], a list of dampers installed in a ventilation duct
+* `connected_air_volume_box`: `List[AirVolumeBox], a list of air volume boxes connected to a ventilation duct
+
+#### Behaviours (Methods)
+* `add_heat_exchanger(heat_exchanger: HeatExchanger)`: adds a heat exchanger to a ventilation duct
+* `add_fan(fan: Fan)`: adds a fan to a ventilation duct
+* `add_connected_air_volume_box(air_volume_box: AirVolumeBox)`: adds air volume box connected to a ventilation duct
+* `add_damper(damper: Damper)`: adds a damper installed in a ventilation duct
+* `remove_heat_exchanger(heat_exchanger: HeatExchanger)`: adds a heat exchanger to a ventilation duct
+* `remove_fan(fan: Fan)`: remove a fan from a ventilation duct
+* `remove_connected_air_volume_box(air_volume_box: AirVolumeBox)`: removes an air volume box from a ventilation duct
+* `remove_damper(damper: Damper)`: removes a damper from in a ventilation duct
+* `get_heat_exchangers(search_terms: Dict) -> [HeatExchanger]`: searches for heat exchangers installed in a ventilation duct based on attributes and their values
+* `get_dampers(search_terms: Dict) -> [Damper]`: searches for dampers installed in a ventilation duct based on attributes and their values
+* `get_fans(search_terms: Dict) -> [Fan]`: searches for fans installed in a ventilation duct based on attributes and their values
+* `get_connected_air_volume_box(search_terms: Dict) -> [AirVolumeBox]`: searches for air volume boxes connected to a ventilation duct based on attributes and their values
