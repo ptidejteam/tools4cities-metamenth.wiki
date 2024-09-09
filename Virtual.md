@@ -37,3 +37,24 @@ None
 * `get_overlapping_zones(search_terms: Dict) -> [Zone]`: searches for overlapping zones based on attributes and their values
 * `get_space_by_uid(uid: str) -> AbstractSpace`: searches for spaces in a zone by unique identifier
 * `get_spaces(search_terms: Dict) -> [AbstractSpace]`: searches for spaces, e.g., rooms, in a zones based on attributes and their values
+
+
+### [AbstractZonalEntity](https://github.com/peteryefi/metamenth/blob/main/virtual/interfaces/abstract_zonal_entity.py)
+None   
+
+#### Parent Class
+None
+
+#### Relationships
+* `AbstractZonalEntity` has a **_one-to-many_** relationship with `Zone`
+
+#### Attributes
+* `zones`: `List[Zone]`, a list of zones that an entity may be part of
+
+
+#### Behaviours (Methods)
+* `add_zone(zone: Zone, building: Building)`: adds a zone to any entity that has `AbstractZonalEntity` as a parent class
+* `remove_zone(zone: Zone)`: removes a zone from, any entity that has `AbstractZonalEntity` as a parent class
+* `get_zone_by_name(name: str) -> Zone`: searches for zone by name from any entity that has `AbstractZonalEntity` as a parent class
+* `get_zone_by_uid(name: str) -> Zone`: searches for zone by unique identifier from any entity that has `AbstractZonalEntity` as a parent class
+* `get_zones(search_terms: Dict) -> [Zone]`: searches for zone based on attributes and values from any entity that has `AbstractZonalEntity` as a parent class
