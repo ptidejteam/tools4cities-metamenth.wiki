@@ -214,7 +214,7 @@ The `AbstractHVACComponent` is the parent class for all HVAC-related entities.
 * `add_status_measure(status: StatusMeasure)`: records the power status of an HVAC component at a particular time
 * `remove_status_measure(status: StatusMeasure)`: removes the power status at a particular time from an HVAC component 
 * `get_status_measure(search_terms: Dict) -> [StatusMeasure]`: searches for power status data of an HVAC component based on attributes and their values
-* `get_status_measure_by_date(from: str, to: str) -> [StatusMeasure]`: searches for power status data of an HVAC component with date and time
+* `get_status_measure_by_date(from_timestamp: str, to_timestamp: str) -> [StatusMeasure]`: searches for power status data of an HVAC component between (inclusive) _from_timestamp_ to _to_timestamp_. If _to_timestamp_ is not provided, it searches data from _from_timestamp_ to the last data point available.
 
 
 ### [AirVolumeBox](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/air_volume_box.py)
