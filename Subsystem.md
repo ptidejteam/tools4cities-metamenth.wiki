@@ -348,7 +348,7 @@ Inherits relationships from parent classes
 Inherits methods from parent classes.
 
 ### [Duct](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/duct.py)
-The `Duct` class models various ductwork in an HVAC system in buildings.  
+The `Duct` class models various ductwork in buildings' HVAC systems.  
 
 #### Parent Classes
 [AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
@@ -383,3 +383,98 @@ The `Duct` class models various ductwork in an HVAC system in buildings.
 * `get_dampers(search_terms: Dict) -> [Damper]`: searches for dampers installed in a ventilation duct based on attributes and their values
 * `get_fans(search_terms: Dict) -> [Fan]`: searches for fans installed in a ventilation duct based on attributes and their values
 * `get_connected_air_volume_box(search_terms: Dict) -> [AirVolumeBox]`: searches for air volume boxes connected to a ventilation duct based on attributes and their values
+
+### [DuctConnection](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/duct_connection.py)
+The `DuctConnection` class models various source and destination entities connected to ducts in buildings' HVAC systems.  
+
+#### Parent Classes
+None
+
+#### Relationships
+* `DuctConnection` has a **_one-to-many_** relationship with `AbstractHVACComponent`, e.g., HVAC components can be connected to ducts through the `DuctConnection` object
+* `DuctConnection` has a **_one-to-many_** relationship with `AbstractSpace`, e.g., various spaces, like rooms, can be connected to ducts through the `DuctConnection` object
+* `DuctConnection` has a **_one-to-many_** relationship with `Duct`, e.g., ducts can be connected to other ducts through the `DuctConnection` object
+
+#### Attributes
+* `source_entities`: `List[AbstractHVACComponent]`, source entities connected to a duct, e.g., duct
+* `destination_entities`: `List[AbstractHVACComponent]`, destination entities connected to a duct, e.g., room
+* `inside_entities`: `Union[List[Fan], List[HeatExchanger], List[Damper]]`, HVAC entities found within a ventilation duct. This is currently limited to fans, dampers, and heat exchangers
+* `is_loop`: `bool (default is False)`, indicates if the source entities of a duct can become the destination entity and vice versa
+
+
+#### Behaviours (Methods)
+* `add_entity(entity_type: DuctConnectionEntityType, duct_entity: AbstractHVACComponent)`: adds a source, destination or inside entities to a `DuctConnection` 
+* `add_entity(entity_type: DuctConnectionEntityType, duct_entity: AbstractHVACComponent)`: removes a source, destination or inside entities from a `DuctConnection`
+* `get_source_entities(search_terms: Dict) -> [AbstractHVACComponent]`: searches for HVAC components installed as source entities based on attributes and their values
+* `get_destination_entities(search_terms: Dict) -> [AbstractHVACComponent]`: searches for HVAC components installed as destination entities based on attributes and their values
+* `get_inside_entities(search_terms: Dict) -> [AbstractHVACComponent]`: searches for HVAC components installed within a duct based on attributes and their values
+
+### [Fan](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/fan.py)
+The `Fan` class models fans that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `power_state`: `PowerState`, the power state of the fan
+* `vfd`: `VariableFrequencyDrive`, variable frequency drives that may be installed to control fans in an HVAC system
+
+#### Behaviours (Methods)
+Inherits methods from parent classes
+
+### [HeatExchanger](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/heat_exchanger.py)
+The `HeatExchanger` class models heat exchangers that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `heat_exchanger_type`: `HeatExchangerType`, the type of heat exchanger, e.g., SHELL_AND_TUBE
+* `heat_exchanger_flow_type`: `HeatExchangerFlowType`, the flow type of the heat exchanger, e.g., COUNTER
+
+#### Behaviours (Methods)
+Inherits methods from parent classes
+
+### [HeatPump](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/heat_pump.py)
+The `HeatPump` class models heat pumps that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+* `HeatPump` has a **_one-to-many_** relationship with `HeatExchanger`
+* `HeatPump` has a **_one-to-one_** relationship with `Condenser`
+* `HeatPump` has a **_one-to-one_** relationship with `Compressor`
+
+#### Attributes
+* `heat_exchangers`: `List[HeatExchanger]`, heat exchangers that form part of the heat pump
+* `heat_source`: `HeatSource`, the source of heat for the heat pump, e.g., AMBIENT_AIR
+* `manufacturer`: `string (optional)`, the manufacturer of the heat pump
+* `condenser`: `Condenser (optional)`, a condenser that may be part of the heat pump
+* `compressor`: `Compressor (optional)`, a compressor that may be part of the heat pump
+
+#### Behaviours (Methods)
+* `add_heat_exchanger(heat_exchanger: HeatExchanger)`: adds a heat exchanger to a heat pump
+
+### [VariableFrequencyDrive](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/variable_frequency_drive.py)
+The `VariableFrequencyDrive` class models variable frequency drives that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `motor_speed`: `float (default is 0.0)`, the motor speed of the variable frequency drive
+* `max_motor_speed`: `float (default is 1000.0)`, the maximum motor speed of the variable frequency drive
+* `speed_measure`: `MeasurementUnit (default is RELOLUTIONS_PER_MINUTE)`, the unit for measuring the motor speed of the variable frequency drive
+
+#### Behaviours (Methods)
+Inherits methods from parent classes
