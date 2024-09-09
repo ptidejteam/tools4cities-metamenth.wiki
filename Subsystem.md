@@ -14,6 +14,9 @@ Figure 2.0: MetamEnTh Subsystem, showing classes and the methods they possess
 
 Figure 3.0: MetamEnTh Appliance Subsystem class and its relationship with other classes
 
+<img src="https://github.com/user-attachments/assets/26fe31bf-9924-4a7b-9658-020bb79e17e6" alt="MetamEnTh Appliance Subsystem Behaviour" />
+Figure 4.0: MetamEnTh Appliance Subsystem, showing classes and the methods they possess
+
 
 ## Classes and Their Relationships
 All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
@@ -104,7 +107,7 @@ Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., ro
 None
 
 ### [HVACSystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_system.py)
-This models Heating, Ventilation, and Air-Conditioning (HVAC) systems in buildings. 
+The `HVACSystem` class models Heating, Ventilation, and Air-Conditioning (HVAC) systems in buildings. 
 
 #### Parent Classes
 None
@@ -199,7 +202,7 @@ The `AbstractHVACComponent` is the parent class for all HVAC-related entities.
 * `name`: `string`, the name of the HVAC component
 * `meter`: `AbstractReader (optional)`, a meter that may be installed on the HVAC component
 * `rated_device_meassure`: `RatedDeviceMeasure (optional)`, the rated device measure of the HVAC component
-* `schedulable_entity`: `SchedulableEntity`, models the various operational schedules of the HVAC component
+* `schedulable_entity`: `SchedulableEntity` models the various operational schedules of the HVAC component
 * `operating_conditions`: `List[ContinuousMeasure]`, the operating conditions of the HVAC component
 * `spaces`: `List[AbstractFloorSpace]`, the spaces, e.g., room, that contain or are serviced by the HVAC component
 * `status_measure`: `List[StatusMeasure]`, the power status of the HVAC component recorded over time
@@ -362,10 +365,10 @@ The `Duct` class models various ductwork in buildings' HVAC systems.
 
 #### Attributes
 * `name`: `string`, the name of the ventilation duct
-* `duct_type`: `DuctType`, captures what substance flows through the duct, e.g., WATER_WITH_ANTI_FREEZE
-* `duct_sub_type`: `DuctSubType (optional)`, captures the type of substance indicated with the `duct_type` attribute, e.g., GLYCOL
-* `connections`: `DuctConnection`, an object that models other ducts and hvac components connected to a duct
-* `heat_exchangers`: `List[HeatExchanger], a list of heat exchangers installed in a ventilation duct
+* `duct_type`: `DuctType` captures what substance flows through the duct, e.g., WATER_WITH_ANTI_FREEZE
+* `duct_sub_type`: `DuctSubType (optional)` captures the type of substance indicated with the `duct_type` attribute, e.g., GLYCOL
+* `connections`: `DuctConnection`, an object that models other ducts and HVAC components connected to a duct
+* `heat_exchangers`: `List[HeatExchanger]`, a list of heat exchangers installed in a ventilation duct
 * `fans`: `List[Fan], a list of fans installed in a ventilation duct
 * `dampers`: `List[Damper], a list of dampers installed in a ventilation duct
 * `connected_air_volume_box`: `List[AirVolumeBox], a list of air volume boxes connected to a ventilation duct
@@ -378,7 +381,7 @@ The `Duct` class models various ductwork in buildings' HVAC systems.
 * `remove_heat_exchanger(heat_exchanger: HeatExchanger)`: adds a heat exchanger to a ventilation duct
 * `remove_fan(fan: Fan)`: remove a fan from a ventilation duct
 * `remove_connected_air_volume_box(air_volume_box: AirVolumeBox)`: removes an air volume box from a ventilation duct
-* `remove_damper(damper: Damper)`: removes a damper from in a ventilation duct
+* `remove_damper(damper: Damper)`: removes a damper from a ventilation duct
 * `get_heat_exchangers(search_terms: Dict) -> [HeatExchanger]`: searches for heat exchangers installed in a ventilation duct based on attributes and their values
 * `get_dampers(search_terms: Dict) -> [Damper]`: searches for dampers installed in a ventilation duct based on attributes and their values
 * `get_fans(search_terms: Dict) -> [Fan]`: searches for fans installed in a ventilation duct based on attributes and their values
@@ -399,7 +402,7 @@ None
 * `source_entities`: `List[AbstractHVACComponent]`, source entities connected to a duct, e.g., duct
 * `destination_entities`: `List[AbstractHVACComponent]`, destination entities connected to a duct, e.g., room
 * `inside_entities`: `Union[List[Fan], List[HeatExchanger], List[Damper]]`, HVAC entities found within a ventilation duct. This is currently limited to fans, dampers, and heat exchangers
-* `is_loop`: `bool (default is False)`, indicates if the source entities of a duct can become the destination entity and vice versa
+* `is_loop`: `bool (default is False)` indicates if the source entities of a duct can become the destination entity and vice versa
 
 
 #### Behaviours (Methods)
