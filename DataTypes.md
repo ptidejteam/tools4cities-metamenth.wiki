@@ -103,7 +103,7 @@ None
 None 
 
 #### Attributes
-None, inherits all attributes from `AbstractRangeMeasure`
+* None, inherits all attributes from `AbstractRangeMeasure`
 
 #### Behaviours (Methods)
 None
