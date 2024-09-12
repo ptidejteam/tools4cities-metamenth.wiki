@@ -65,14 +65,14 @@ None
 None 
 
 #### Attributes
-`city`: `string`, the name of the city
-`street`: `string`, the street name of the address e.g., 6911 Ave De la Pepiniere
-`state`: `string` the state (or province) e.g., QC or Quebec
-`zip_code`: `string`, the zip code e.g., H1N 1B9
-`country`: `string`, the country where the building is located
-`what3word`: `string`, the What3word address of the location
-`geocoordinate`: `Point` the geographical coordinates of the location
-`north_orientation`: `BinaryMeasure (optiona)`, the north orientation of a building
+* `city`: `string`, the name of the city
+* `street`: `string`, the street name of the address e.g., 6911 Ave De la Pepiniere
+* `state`: `string` the state (or province) e.g., QC or Quebec
+* `zip_code`: `string`, the zip code e.g., H1N 1B9
+* `country`: `string`, the country where the building is located
+* `what3word`: `string`, the What3word address of the location
+* `geocoordinate`: `Point` the geographical coordinates of the location
+* `north_orientation`: `BinaryMeasure (optiona)`, the north orientation of a building
 
 
 #### Behaviours (Methods)
