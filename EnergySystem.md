@@ -28,3 +28,36 @@ This class serves as the parent class for most `EnergySystem` classes. All energ
 
 #### Behaviours (Methods)
 None
+
+### [AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energy_system/interfaces/abstract_energy_system.py)
+This class serves as the parent class for renewable and non-renewable energy systems.
+ 
+#### Parent Class
+[AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energy_system/interfaces/abstract_common_energy_system.py)
+
+#### Relationships
+None
+
+#### Attributes
+* `inverter`: `bool`, indicates whether an energy system has inverter or not
+* `unit`: `MeasurementUnit`, the measurement unit for whatever phenomenon measured from the energy system
+* `manufacturing_year`: `int (Optional)`, the manufacturing year of the energy system
+* `capacity`: `AbstractMeasure (Optional)`, the capacity of the energy system for the measured phenomenon
+
+#### Behaviours (Methods)
+None
+
+### [AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energy_system/interfaces/abstract_electrical.py)
+This class serves as the parent class for a subset of energy systems categorised as electricals.
+ 
+#### Parent Class
+[AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energy_system/interfaces/abstract_common_energy_system.py)
+
+#### Relationships
+None
+
+#### Attributes
+* `power_state`: `PowerState`, the power state of the electrical system
+
+#### Behaviours (Methods)
+None
