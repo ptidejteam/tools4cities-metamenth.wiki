@@ -11,7 +11,7 @@ Figure 2.0: MetamEnTh EnergySystem, showing classes and the methods they possess
 ## Classes and Their Relationships
 All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
-### [AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energy_system/interfaces/abstract_common_energy_system.py)
+### [AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_common_energy_system.py)
 This class serves as the parent class for most `EnergySystem` classes. All energy systems inherit the attributes of this class. 
  
 #### Parent Class
@@ -29,11 +29,11 @@ This class serves as the parent class for most `EnergySystem` classes. All energ
 #### Behaviours (Methods)
 None
 
-### [AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energy_system/interfaces/abstract_energy_system.py)
+### [AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_energy_system.py)
 This class serves as the parent class for renewable and non-renewable energy systems.
  
 #### Parent Class
-[AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energy_system/interfaces/abstract_common_energy_system.py)
+[AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_common_energy_system.py)
 
 #### Relationships
 None
@@ -47,11 +47,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energy_system/interfaces/abstract_electrical.py)
+### [AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_electrical.py)
 This class serves as the parent class for a subset of energy systems categorised as electricals.
  
 #### Parent Class
-[AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energy_system/interfaces/abstract_common_energy_system.py)
+[AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_common_energy_system.py)
 
 #### Relationships
 None
