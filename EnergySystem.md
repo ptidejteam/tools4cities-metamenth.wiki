@@ -142,3 +142,36 @@ None
 
 #### Behaviours (Methods)
 None
+
+### [Alternator](https://github.com/peteryefi/metamenth/blob/main/energysystem/electricals/alternator.py)
+The `Alternator` class models electrical alternators in built environments.
+ 
+#### Parent Class
+[AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_electrical.py)
+
+#### Relationships
+None
+
+#### Attributes
+* `power_rating`: `BinaryMeasure (optional)`, the power rating of the alternator
+
+#### Behaviours (Methods)
+None
+
+### [AutomaticTransferSwitch](https://github.com/peteryefi/metamenth/blob/main/energysystem/electricals/automatic_transfer_switch.py)
+The `AutomaticTransferSwitch` class models automatic transfer switches (ATS) in built environments.
+ 
+#### Parent Class
+[AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_electrical.py)
+
+#### Relationships
+None
+
+#### Attributes
+* `power_source_type`: `ATSPowerSourceType (optional)`, the power source type of the ATS, e.g., UTILITY_GENERATOR
+* `transition_type`: `ATSTransitionType (optional)`, the transition type of the ATS, e.g., OPEN
+* `operation_mode`: `ATSOperationMode (optional)`, the operation mode of the ATS, e.g., MANUAL
+* `switching_mechanism`: `ATSSwitchingMechanism (optional)`, the switching mechanism of the ATS, e.g., CONTRACTOR
+
+#### Behaviours (Methods)
+None
