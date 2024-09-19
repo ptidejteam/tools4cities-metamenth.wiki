@@ -52,3 +52,23 @@ None
 * `date_range_search(entity_list: Union[List[SensorData], List[TriggerHistory], List[MeterMeasure], List[WeatherData]], from_timestamp: str, to_timestamp: str)`: searches for time-series data given the start date and time and the end date and time 
 * `search_structure_entity(entity_list, search_field, search_value)`: searches for entities using a single attribute and its corresponding value
 
+
+### [StructureSearch](https://github.com/peteryefi/metamenth/blob/main/utils/search/structure_search.py)
+The `StructureSearch` class provides utility methods to search for structure-related entities.
+ 
+#### Parent Class
+None
+
+#### Relationships
+None
+
+#### Attributes
+None
+
+#### Behaviours (Methods)
+* `search_by_id(entity_list, uid)`: searches a structure entity with the unique identifier, e.g., a room from a list of rooms on a floor
+* `search_by_name(entity_list, name)`: searches a structure entity with its name, e.g., an open space from a list of open spaces on a floor
+* `search_by_number(entity_list, name)`: searches a structure entity with its number, e.g., a floor from a list of floors in a building
+* `search(entity_list, search_terms)`: searches an entity from a list of structure entities using attributes and their values in a dictionary, e.g., searching for all external wall materials made of wood `{'material_type': MaterialType.EX_WALL_WOOd }` 
+* `search_structure_entity(entity_list, search_field, search_value)`: searches for floors, rooms, open spaces, layers, and covers using a single attribute and its corresponding value
+
