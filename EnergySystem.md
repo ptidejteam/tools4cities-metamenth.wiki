@@ -175,3 +175,105 @@ None
 
 #### Behaviours (Methods)
 None
+
+### [UninterruptiblePowerSupply](https://github.com/peteryefi/metamenth/blob/main/energysystem/electricals/uninterruptible_power_supply.py)
+The `UninterruptiblePowerSupply` class models uninterruptible power supplies (UPS) in built environments.
+ 
+#### Parent Class
+[AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_electrical.py)
+
+#### Relationships
+* `UninterruptiblePowerSupply` has a **_one-to-many_** relationship with `ImmobileStorageEnergySystem`
+
+#### Attributes
+* `phase`: `UPSPhase`, the phase used by the UPS, e.g., SPLIT
+* `noise_filtering`: `bool (default is False)`, indicates whether the UPS has noise filtering capabilities
+* `surge_suppression`: `bool (default is False)`, indicates whether the UPS has surge suppression capabilities
+* `power_rating`: `BinaryMeasure (optional)`, the power rating of the UPS
+* `storage_systems`: `List[ImmobileStorageEnergySystem]`, the storage systems associated with the UPS
+
+#### Behaviours (Methods)
+* `add_storage_system(storage_system: ImmobileStorageEnergySystem)`: adds a storage system to a UPS
+* `remove_storage_system(storage_system: ImmobileStorageEnergySystem)`: removes a storage system from a UPS
+* `get_storage_system_by_name(name) -> ImmobileStorageEnergySystem`: searches for an immobile storage system given its name
+
+### [Engine](https://github.com/peteryefi/metamenth/blob/main/energysystem/engine.py)
+The `Engine` class models engines that are part of HVAC and energy systems in built environments.
+ 
+#### Parent Class
+[NonRenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/non_renewable_energy_system.py)
+
+#### Relationships
+None
+
+#### Attributes
+* `engine_type`: `EngineType`, the type of engine, e.g., FUEL_CELL
+* `engine_mode`: `EngineMode`, the engine mode of operation, e.g., CO_GENERATION
+* `engine_sub_type`: `EngineSubType`, the type of engine indicated by the fuel used, e.g., PROPANE
+
+#### Behaviours (Methods)
+None
+
+### [SolarPV](https://github.com/peteryefi/metamenth/blob/main/energysystem/solar_pv.py)
+The `SolarPV` class models solar panels that may be installed on some buildings.
+ 
+#### Parent Class
+[RenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/renewable_energy_system.py)
+
+#### Relationships
+None
+
+#### Attributes
+* `solar_pv_type`: `SolarPVType`, the type of solar panel, e.g., BUILDING_INTEGRATED_PHOTOVOLTAIC
+* `cell_type`: `CellType`, the cell type used by the solar panels, e.g., POLYCRYSTALLINE
+* `thermal_capacity`: `BinaryMeasure (optional)`, the thermal capacity of the solar panels
+* `module_area`: `BinaryMeasure (optional)`, the module area of the solar panel
+
+#### Behaviours (Methods)
+None
+
+### [WindMill](https://github.com/peteryefi/metamenth/blob/main/energysystem/wind_mill.py)
+The `WindMill` class models windmills that may serve as renewable energy sources for buildings.
+ 
+#### Parent Class
+[RenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/renewable_energy_system.py)
+
+#### Relationships
+None
+
+#### Attributes
+* `number_of_turbines`: `int`, the number of turbines for the windmill
+* `turbine_type`: `WindTurbineType`, the turbine type of the windmill, e.g., VERTICAL_AXIS_WIND_TURBINE_ON_SHORE
+
+#### Behaviours (Methods)
+None
+
+### [NonRenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/non_renewable_energy_system.py)
+The `NonRenewableEnergySystem` serves as the parent class for all non-renewable energy system classes in MetamEnTh.
+ 
+#### Parent Class
+[AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_energy_system.py)
+
+#### Relationships
+None
+
+#### Attributes
+None
+
+#### Behaviours (Methods)
+None
+
+### [RenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/renewable_energy_system.py)
+The `RenewableEnergySystem` serves as the parent class for all renewable energy system classes in MetamEnTh.
+ 
+#### Parent Class
+[AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_energy_system.py)
+
+#### Relationships
+None
+
+#### Attributes
+None
+
+#### Behaviours (Methods)
+None
