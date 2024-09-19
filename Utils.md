@@ -1,22 +1,19 @@
 The `Utils` package in MetamEnTh serves as a collection of utility classes and methods designed to support various operations and functionalities required by other entities within the system. These utility methods encapsulate common, reusable logic, promoting code reusability, maintainability, and modularity throughout MetamEnTh. 
 
-## Classes
 
-### [ImmobileStorageEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/storage_system/immobile_storage_energy_system.py)
-This class serves as the parent class for immobile storage systems.
+### [EntityInsert](https://github.com/peteryefi/metamenth/blob/main/utils/entity_insert.py)
+This class provides utility methods for adding entities to other entities that have a _one-to-many_ relationship with the entity being added
  
 #### Parent Class
-[AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_energy_system.py)
+None
 
 #### Relationships
-* `ImmobileStorageEnergySystem` has a **_one-to-many_** relationship with `RenewableEnergySystem`
+None
 
 #### Attributes
-* `energy_source`: `EnergySource`, the source of energy for the storage system
-* `technology`: `Union[BatteryTech, CapacitorTech]`, the energy storage technology
-* `renewable_sources`: `List[RenewableEnergySystem]`, the renewable energy sources for the storage system
+None
 
 #### Behaviours (Methods)
-* `add_renewable_energy_source(renewable_energy_source: RenewableEnergySystem)`: adds a renewable energy source to a mobile storage system
-* `remove_renewable_energy_source(renewable_energy_source: RenewableEnergySystem)`: removes a renewable energy source from a mobile storage system
-* `get_renewable_energy_source(name: str)`: searches for an immobile storage system given its name
+* `insert_zone(entity, zone: Zone, building: Building)`: this utility method adds a zone to entities that possess the `zones` attribute, e.g., room
+* `insert_building_entity(entity_list, entity, entity_type, entity_object)`: this utility method adds an entity to another entity, e.g., adding a room to a floor, adding a sensor to a room, etc.
+* `_insert_unique(name: str)`: this method is used by `insert_building_entity` when the entity to be added to another entity has to be unique
