@@ -96,3 +96,186 @@ Compares a given entity against the specified criteria to check if it meets the 
 - It supports both single-value and list-based matching.
 - For entities with attributes of type `AbstractEnum`, it matches against the `value` attribute of the enum.
 - The method safely handles entities that may not have all attributes present, catching `AttributeError` exceptions.
+
+
+## `HVACComponentSearchVisitor`
+
+`HVACComponentSearchVisitor` is a concrete implementation of the `AbstractSpaceVisitor` class. It is used to search for HVAC components in various building spaces based on specified criteria.
+
+### Initialization
+
+#### `__init__(self, hvac_component_criteria: Dict, floor_criteria: Dict = None, room_criteria: Dict = None, open_space_criteria: Dict = None)`
+
+Initializes an `HVACComponentSearchVisitor` instance with criteria for searching HVAC components and optional criteria for filtering specific building spaces.
+
+**Parameters:**
+
+- `hvac_component_criteria`: `Dict` - The search criteria for HVAC components. It must contain a key `'component_class'` to specify the type of component being searched.
+- `floor_criteria`: `Dict` (optional) - Criteria to filter the sensor search to specific floors.
+- `room_criteria`: `Dict` (optional) - Criteria to filter the sensor search to specific rooms.
+- `open_space_criteria`: `Dict` (optional) - Criteria to filter the sensor search to specific open spaces.
+
+**Raises:**
+
+- `ValueError`: If the `hvac_component_criteria` dictionary does not contain the key `'component_class'`.
+
+### Methods
+
+#### `visit_room(self, room)`
+
+Visits a room and searches for HVAC components if the room matches the specified criteria.
+
+**Parameters:**
+
+- `room`: `Room` - The room object to be visited. Should have a `name` attribute and a `get_hvac_components()` method to retrieve its HVAC components.
+
+**Output:**
+
+Prints a message indicating the room being visited and searches for HVAC components within the room.
+
+#### `visit_open_space(self, open_space)`
+
+Visits an open space and searches for HVAC components if the open space matches the specified criteria.
+
+**Parameters:**
+
+- `open_space`: `OpenSpace` - The open space object to be visited. Should have a `name` attribute and a `get_hvac_components()` method to retrieve its HVAC components.
+
+**Output:**
+
+Prints a message indicating the open space being visited and searches for HVAC components within the space.
+
+#### `_search_hvac_components(self, space)`
+
+Searches for HVAC components in a given space (room or open space). It can handle nested components such as components within ducts or air volume boxes.
+
+**Parameters:**
+
+- `space`: `Space` - The space object (room or open space) to search within. Should have a `get_hvac_components()` method to retrieve its HVAC components.
+
+**Behaviour:**
+
+- Checks if the HVAC component matches the `component_class` specified in the criteria.
+- If the component is a `Duct`, it searches within the duct's entities like heat exchangers, fans, connected air volume boxes, and dampers.
+- If the component is an `AirVolumeBox`, it checks the inlet dampers within the air volume box.
+
+#### `_add_hvac_component(self, entity)`
+
+Adds an HVAC component to the list of found entities if it matches the specified criteria.
+
+**Parameters:**
+
+- `entity`: `HVACComponent` - The HVAC component entity being added. Should have attributes that match the `hvac_component_criteria` provided.
+
+**Behaviour:**
+
+- Compares the entity's attributes against the criteria.
+- If the entity matches the criteria, it is added to the `found_entities` list.
+
+### Attributes
+
+- `self._hvac_component_criteria`: Stores the search criteria for HVAC components.
+- `self.found_entities`: A list to store found HVAC components that match the given criteria.
+
+**Example Usage:**
+
+If `hvac_component_criteria` is `{'component_class': 'Damper', 'damper_type': DamperType.MANUAL_VOLUME.value}`, it will search for all damper components with the damper type of `DamperType.MANUAL_VOLUME.value` in the specified spaces (rooms or open spaces).
+
+
+## `MeterSearchVisitor`
+
+`MeterSearchVisitor` is a concrete implementation of the `AbstractSpaceVisitor` class. It is used to search for meters in various building spaces or zones based on specified criteria.
+
+### Initialization
+
+#### `__init__(self, meter_criteria: Dict, floor_criteria: Dict = None, room_criteria: Dict = None, open_space_criteria: Dict = None)`
+
+Initializes a `MeterSearchVisitor` instance with criteria for searching meters and optional criteria for filtering specific building spaces.
+
+**Parameters:**
+
+- `meter_criteria`: `Dict` - The search criteria for meters.
+- `floor_criteria`: `Dict` (optional) - Criteria to filter the meter search to specific floors.
+- `room_criteria`: `Dict` (optional) - Criteria to filter the meter search to specific rooms.
+- `open_space_criteria`: `Dict` (optional) - Criteria to filter the meter search to specific open spaces.
+
+### Methods
+
+#### `visit_building(self, building)`
+
+Visits a building and searches for meters at the building level as well as in its floors, rooms, and open spaces.
+
+**Parameters:**
+
+- `building`: `Building` - The building object to be visited. Should have an `address` attribute and methods like `get_meters()` and `get_floors()` to retrieve its meters and floors respectively.
+
+**Behaviour:**
+
+- Prints the address of the building being visited.
+- Searches for meters at the building level that match the specified criteria.
+- Invokes the `accept()` method on each floor of the building to visit the floor.
+
+#### `visit_room(self, room)`
+
+Visits a room and searches for meters if the room matches the specified criteria.
+
+**Parameters:**
+
+- `room`: `Room` - The room object to be visited. Should have a `name` attribute and a `meter` attribute.
+
+**Behaviour:**
+
+- Prints a message indicating the room being visited.
+- Searches for meters within the room that match the specified criteria.
+- Invokes the `_search_meters()` method to perform a detailed search in the room.
+
+#### `visit_open_space(self, open_space)`
+
+Visits an open space and searches for meters if the open space matches the specified criteria.
+
+**Parameters:**
+
+- `open_space`: `OpenSpace` - The open space object to be visited. Should have a `name` attribute and a `meter` attribute.
+
+**Behaviour:**
+
+- Prints a message indicating the open space being visited.
+- Searches for meters within the open space that match the specified criteria.
+- Invokes the `_search_meters()` method to perform a detailed search in the open space.
+
+#### `_search_meters(self, space)`
+
+Searches for meters in a given space (room or open space). It can also search meters within HVAC components or energy systems associated with the space.
+
+**Parameters:**
+
+- `space`: `Space` - The space object (room or open space) to search within. Should have a `meter` attribute and methods like `get_hvac_components()` and `get_energy_systems()` to retrieve its HVAC components and energy systems respectively.
+
+**Behavior:**
+
+- Checks if the space's meter matches the specified criteria.
+- Adds the meter to the `found_entities` list if it matches the criteria.
+- Invokes `_search_entities()` to search for meters within HVAC components and energy systems in the space.
+
+#### `_search_entities(self, entities)`
+
+Searches for meters within a list of entities such as HVAC components or energy systems.
+
+**Parameters:**
+
+- `entities`: `List` - A list of entities to search within. Each entity should have a `meter` attribute.
+
+**Behavior:**
+
+- Iterates through each entity in the list.
+- Checks if the entity's meter matches the specified criteria.
+- Adds the meter to the `found_entities` list if it matches the criteria.
+
+### Attributes
+
+- `self._meter_criteria`: Stores the search criteria for meters.
+- `self.found_entities`: A list to store found meters that match the given criteria.
+
+**Example Usage:**
+
+If `meter_criteria` is `{'type': MeterType.ELECTRICITY.value}`, it will search for all electricity meters in the specified spaces (rooms or open spaces).
