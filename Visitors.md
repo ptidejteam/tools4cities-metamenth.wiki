@@ -265,7 +265,7 @@ Searches for meters within a list of entities such as HVAC components or energy 
 
 - `entities`: `List` - A list of entities to search within. Each entity should have a `meter` attribute.
 
-**Behavior:**
+**Behaviour:**
 
 - Iterates through each entity in the list.
 - Checks if the entity's meter matches the specified criteria.
@@ -279,3 +279,89 @@ Searches for meters within a list of entities such as HVAC components or energy 
 **Example Usage:**
 
 If `meter_criteria` is `{'type': MeterType.ELECTRICITY.value}`, it will search for all electricity meters in the specified spaces (rooms or open spaces).
+
+
+## `SensorSearchVisitor`
+
+`SensorSearchVisitor` is a concrete implementation of the `AbstractSpaceVisitor` class. It is used to search for sensors in various building spaces or zones based on specified criteria.
+
+### Initialization
+
+#### `__init__(self, sensor_criteria: Dict, floor_criteria: Dict = None, room_criteria: Dict = None, open_space_criteria: Dict = None)`
+
+Initializes a `SensorSearchVisitor` instance with criteria for searching sensors and optional criteria for filtering specific building spaces.
+
+**Parameters:**
+
+- `sensor_criteria`: `Dict` - The search criteria for sensors.
+- `floor_criteria`: `Dict` (optional) - Criteria to filter the sensor search to specific floors.
+- `room_criteria`: `Dict` (optional) - Criteria to filter the sensor search to specific rooms.
+- `open_space_criteria`: `Dict` (optional) - Criteria to filter the sensor search to specific open spaces.
+
+### Methods
+
+#### `visit_room(self, room)`
+
+Visits a room and searches for sensors if the room matches the specified criteria.
+
+**Parameters:**
+
+- `room`: `Room` - The room object to be visited. Should have a `name` attribute and a method like `get_transducers()` to retrieve its sensors.
+
+**Behaviour:**
+
+- Prints a message indicating the room being visited.
+- Searches for sensors within the room that match the specified criteria.
+- Invokes the `_search_sensors()` method to perform a detailed search in the room.
+
+#### `visit_open_space(self, open_space)`
+
+Visits an open space and searches for sensors if the open space matches the specified criteria.
+
+**Parameters:**
+
+- `open_space`: `OpenSpace` - The open space object to be visited. Should have a `name` attribute and a method like `get_transducers()` to retrieve its sensors.
+
+**Behaviour:**
+
+- Prints a message indicating the open space being visited.
+- Searches for sensors within the open space that match the specified criteria.
+- Invokes the `_search_sensors()` method to perform a detailed search in the open space.
+
+#### `_search_sensors(self, space)`
+
+Searches for sensors in a given space (room or open space). It can also search sensors within HVAC components, appliances, and energy systems associated with the space.
+
+**Parameters:**
+
+- `space`: `Space` - The space object (room or open space) to search within. Should have methods like `get_transducers()`, `get_hvac_components()`, `get_appliances()`, and `get_energy_systems()` to retrieve its sensors, HVAC components, appliances, and energy systems respectively.
+
+**Behaviour:**
+
+- Iterates through each sensor in the space's transducers.
+- Adds the sensor to the `found_entities` list if it matches the criteria.
+- Invokes `_search_entities()` to search for sensors within HVAC components, appliances, and energy systems in the space.
+
+#### `_search_entities(self, entities)`
+
+Searches for sensors within a list of entities such as HVAC components, appliances, or energy systems.
+
+**Parameters:**
+
+- `entities`: `List` - A list of entities to search within. Each entity should have a method like `get_transducers()` to retrieve its sensors.
+
+**Behaviour:**
+
+- Iterates through each entity in the list.
+- Iterates through each sensor in the entity's transducers.
+- Adds the sensor to the `found_entities` list if it matches the criteria.
+
+### Attributes
+
+- `self._sensor_criteria`: Stores the search criteria for sensors.
+- `self.found_entities`: A list to store found sensors that match the given criteria.
+
+**Example Usage:**
+
+If `sensor_criteria` is `{'measure': 'SensorMeasure.TEMPERATURE.value'}`, it will search for all temperature sensors in the specified spaces (rooms or open spaces).
+
