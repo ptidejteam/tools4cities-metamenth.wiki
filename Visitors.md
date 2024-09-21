@@ -365,3 +365,74 @@ Searches for sensors within a list of entities such as HVAC components, applianc
 
 If `sensor_criteria` is `{'measure': 'SensorMeasure.TEMPERATURE.value'}`, it will search for all temperature sensors in the specified spaces (rooms or open spaces).
 
+
+## `SpaceSearchVisitor`
+
+`SpaceSearchVisitor` is a concrete implementation of the `AbstractSpaceVisitor` class. It is used to search for specific spaces such as floors, rooms, or open spaces within a building, based on specified criteria.
+
+### Initialization
+
+#### `__init__(self, floor_criteria: Dict = None, room_criteria: Dict = None, open_space_criteria: Dict = None, include_floor: bool = True)`
+
+Initializes a `SpaceSearchVisitor` instance with optional criteria for searching specific building spaces.
+
+**Parameters:**
+
+- `floor_criteria`: `Dict` (optional) - Criteria to filter the search to specific floors.
+- `room_criteria`: `Dict` (optional) - Criteria to filter the search to specific rooms.
+- `open_space_criteria`: `Dict` (optional) - Criteria to filter the search to specific open spaces.
+- `include_floor`: `bool` (optional) - If `True`, includes the floor in the search results when it matches the criteria. Default is `True`.
+
+### Methods
+
+#### `visit_floor(self, floor)`
+
+Visits a floor and searches for rooms and open spaces if the floor matches the specified criteria.
+
+**Parameters:**
+
+- `floor`: `Floor` - The floor object to be visited. Should have a `number` attribute and methods like `get_rooms()` and `get_open_spaces()` to retrieve its rooms and open spaces.
+
+**Behaviour:**
+
+- Prints a message indicating the floor being visited.
+- Adds the floor to the `found_entities` list if it matches the criteria and `include_floor` is set to `True`.
+- Iterates through each room in the floor and calls the `accept()` method to visit the room.
+- Iterates through each open space in the floor and calls the `accept()` method to visit the open space.
+
+#### `visit_room(self, room)`
+
+Visits a room and adds it to the search results if it matches the specified criteria.
+
+**Parameters:**
+
+- `room`: `Room` - The room object to be visited. Should have methods like `accept()` to process the room.
+
+**Behaviour:**
+
+- Adds the room to the `found_entities` list if it matches the criteria specified in `room_criteria`.
+
+#### `visit_open_space(self, open_space)`
+
+Visits an open space and adds it to the search results if it matches the specified criteria.
+
+**Parameters:**
+
+- `open_space`: `OpenSpace` - The open space object to be visited. Should have methods like `accept()` to process the open space.
+
+**Behaviour:**
+
+- Adds the open space to the `found_entities` list if it matches the criteria specified in `open_space_criteria`.
+
+### Attributes
+
+- `self._include_floor`: Indicates whether to include the floor in the search results when it matches the criteria.
+- `self.found_entities`: A list to store found spaces (floors, rooms, or open spaces) that match the given criteria.
+
+### Usage Example
+
+If `floor_criteria` is `{'floor_type': FloorType.ROOFTOP.value}`, `room_criteria` is `{'room_type': RoomType.OFFICE.value}`, and `open_space_criteria` is `{'name': 'Lobby'}`, the visitor will search for:
+
+- Rooftop level floors if `include_floor` is set to `True`.
+- office rooms on the matching floors.
+- Open spaces named 'Lobby' on the matching floors.
