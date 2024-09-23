@@ -439,7 +439,7 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 * `CONTINUOUS`
 * `EXPONENTIAL`
 
-### [RefrigerantTypes](https://github.com/peteryefi/metamenth/blob/main/enumerations/refrigerant_types.py)
+### [RefrigerantType](https://github.com/peteryefi/metamenth/blob/main/enumerations/refrigerant_type.py)
 * `R134A`
 * `R410A`
 * `R22`
