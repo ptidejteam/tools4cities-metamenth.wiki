@@ -345,7 +345,7 @@ Inherits relationships from parent classes
 
 #### Attributes
 * `damper_type`: `DamperType`, the type of damper, e.g., BASIC_MANUAL_VOLUME
-* `percentage_opened`: `float (default is 0.0)`, captures how wide the damper is opened
+* `damper_position`: `float (default is 0.0)`, captures how wide the damper is opened
 
 #### Behaviours (Methods)
 Inherits methods from parent classes.
