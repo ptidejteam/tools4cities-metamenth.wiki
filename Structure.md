@@ -120,6 +120,7 @@ A `Layer` has a **_one-to-one_** relationship with `Material`.
 * `length`: `AbstractMeasure`, consisting of a value and unit of measurement (e.g., cm) for the length of the layer
 * `thickness`: `AbstractMeasure`, consisting of a value and unit of measurement (e.g., cm) for the thickness of the layer
 * `material`: `Material`, the material that makes up the layer
+* `roughness`: `LayerRoughness`, the roughness of the layer
 * `has_vapour_barrier`: `bool`, indicates whether the layer has a vapour barrier
 * `has_air_barrier`: `bool`, indicates whether the layer has an air barrier
 
@@ -139,7 +140,11 @@ None
 * `heat_capacity`: `AbstractMeasure`, consisting of a value and unit of measurement (e.g., J/kg·K) for the heat capacity of the material
 * `thermal_transmittance`: `AbstractMeasure`, consisting of a value and unit of measurement (e.g., W/m^2·K) for the thermal transmittance of the material
 * `thermal_resistance`: `AbstractMeasure`, consisting of a value and unit of measurement (e.g., m^2·K/W) for the thermal resistance of the material
-* `solar_heat_gain_coefficient`: `float`, the solar heat gain coefficient of the material
+* `thermal_conductivity (optional)`: `AbstractMeasure`, consisting of a value and unit of measurement (e.g., W/m.K) measuring the thermal conductivity of the material
+* `solar_heat_gain_coefficient`: `float (optional)`, the solar heat gain coefficient of the material
+* `thermal_absorptance`: `float (optional)`, a value from 0 to 1 measuring the thermal absorptance of the material
+* `solar_absorptance`: `float (optional)`, a value from 0 to 1 measuring the solar absorptance of the material
+* `visible_absorptance`: `float (optional)`, a value from 0 to 1 measuring the visible absorptance of the material
 
 #### Behaviours (Methods)
 * No specific methods provided.
