@@ -194,7 +194,6 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 ### [DuctConnectionEntityType](https://github.com/peteryefi/metamenth/blob/main/enumerations/duct_connection_entity_type.py)
 * `SOURCE`
 * `DESTINATION`
-* `INSIDE`
 
 ### [DuctSubType](https://github.com/peteryefi/metamenth/blob/main/enumerations/duct_sub_type.py)
 * `FRESH_AIR`
@@ -442,6 +441,15 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 * `BOOST`
 * `NIGHT_MODE`
 * `NONE`
+* `OTHER`
+
+### [PumpType](https://github.com/peteryefi/metamenth/blob/main/enumerations/pump_type.py)
+* `CENTRIFUGAL`
+* `OFF`
+* `CIRCULATOR`
+* `CONDENSER`
+* `BOOSTER`
+* `CONDENSATE`
 * `OTHER`
 
 ### [RadiantSlabType](https://github.com/peteryefi/metamenth/blob/main/enumerations/radiant_slab_type.py)
