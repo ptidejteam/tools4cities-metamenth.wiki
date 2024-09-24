@@ -252,6 +252,16 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 * `STEAM`
 * `OTHER`
 
+### [FilterType](https://github.com/peteryefi/metamenth/blob/main/enumerations/filter_type.py)
+* `FIBREGLASS`
+* `PLEATED`
+* `HIGH_EFFICIENCY_PARTICULAR_AIR`
+* `ELECTROSTATIC`
+* `CARBON`
+* `ULTRAVIOLET_GERMICIDAL_IRRADIATION`
+* `MEDIA`
+* `OTHER`
+
 ### [FloorType](https://github.com/peteryefi/metamenth/blob/main/enumerations/floor_type.py)
 * `REGULAR`
 * `BASEMENT`
