@@ -505,3 +505,21 @@ Inherits relationships from parent classes
 
 #### Behaviours (Methods)
 Inherits methods from parent classes
+
+### [Pump](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/pump.py)
+The `Pump` class models pumps that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `pump_type`: `PumpType`, the type of heat exchanger, e.g., BOOSTER
+* `flow_rate`: `BinaryMeasure (optional)`, the flow rate of the pump mostly measured in liters per second (L/s)
+* `efficiency`: `float (optional)`, the efficiency of the pump (as a percentage, between 0 and 100)
+* `power_consumption`: `BinaryMeasure (optional)`, the power consumption of the pump in kilowatts (kW)
+
+#### Behaviours (Methods)
+Inherits methods from parent classes
