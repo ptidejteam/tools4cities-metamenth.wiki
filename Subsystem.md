@@ -378,14 +378,17 @@ The `Duct` class models various ductwork in buildings' HVAC systems.
 * `add_fan(fan: Fan)`: adds a fan to a ventilation duct
 * `add_connected_air_volume_box(air_volume_box: AirVolumeBox)`: adds air volume box connected to a ventilation duct
 * `add_damper(damper: Damper)`: adds a damper installed in a ventilation duct
+* `add_filter(hvac_filter: Filter)`: adds a filter installed in a ventilation duct
 * `remove_heat_exchanger(heat_exchanger: HeatExchanger)`: adds a heat exchanger to a ventilation duct
 * `remove_fan(fan: Fan)`: remove a fan from a ventilation duct
 * `remove_connected_air_volume_box(air_volume_box: AirVolumeBox)`: removes an air volume box from a ventilation duct
 * `remove_damper(damper: Damper)`: removes a damper from a ventilation duct
+* `remove_filter(hvac_filter: Filter)`: removes a filter from a ventilation duct
 * `get_heat_exchangers(search_terms: Dict) -> [HeatExchanger]`: searches for heat exchangers installed in a ventilation duct based on attributes and their values
 * `get_dampers(search_terms: Dict) -> [Damper]`: searches for dampers installed in a ventilation duct based on attributes and their values
 * `get_fans(search_terms: Dict) -> [Fan]`: searches for fans installed in a ventilation duct based on attributes and their values
-* `get_connected_air_volume_box(search_terms: Dict) -> [AirVolumeBox]`: searches for air volume boxes connected to a ventilation duct based on attributes and their values
+* `get_connected_air_volume_boxes(search_terms: Dict) -> [AirVolumeBox]`: searches for air volume boxes connected to a ventilation duct based on attributes and their values
+* `get_filters(search_terms: Dict) -> [Filter]`: searches for air filters installed in a ventilation duct based on attributes and their values
 
 ### [DuctConnection](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/duct_connection.py)
 The `DuctConnection` class models various source and destination entities connected to ducts in buildings' HVAC systems.  
@@ -419,11 +422,29 @@ The `Fan` class models fans that are parts of an HVAC system in a building.
 [AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
 
 #### Relationships
-Inherits relationships from parent classes
+* `Duct` has a **_one-to-many_** relationship with `Fan`
 
 #### Attributes
 * `power_state`: `PowerState`, the power state of the fan
 * `vfd`: `VariableFrequencyDrive`, variable frequency drives that may be installed to control fans in an HVAC system
+
+#### Behaviours (Methods)
+Inherits methods from parent classes
+
+### [Filter](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/filter.py)
+The `Fan` class models filters that are installed in ventilation ducts.  
+
+#### Parent Classes
+[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+
+#### Relationships
+* `Duct` has a **_one-to-many_** relationship with `Filter`
+
+#### Attributes
+* `filter_type`: `FilterType`, the type of filter
+* `air_flow_rate`: `BinaryMeasure`, the rate of air flow usually measure in cubic feet per meter
+* `life_span`: `int` the lifespan of the filter measured in days
+* `efficiency`: `int` the efficiency of the filter measure with a number ranging from 1 to 16
 
 #### Behaviours (Methods)
 Inherits methods from parent classes
