@@ -2,7 +2,7 @@ MetamEnTh (Metamodel for Energy Things) is an object-oriented metamodel that aim
 
 MetamEnTh has six packages, as shown in Figure 1.0 below.
 
-<img src="https://github.com/user-attachments/assets/b53ee3c9-7bdc-4f52-af56-b9738ae6dd8e" alt="Metamenth" width="900" height="600">
+<img src="https://github.com/user-attachments/assets/b2d83e1d-c35d-4751-ac5b-e2c6da7e1b78" alt="Metamenth" width="900" height="600">
 
 
 Figure 1.0: High-level overview of MetamEnTh
