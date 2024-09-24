@@ -345,10 +345,13 @@ Inherits relationships from parent classes
 
 #### Attributes
 * `damper_type`: `DamperType`, the type of damper, e.g., BASIC_MANUAL_VOLUME
-* `percentage_opened`: `float (default is 0.0)`, captures how wide the damper is opened
+* `percentage_opened`: `List[DamperPosition]`, saves data on the damper position over time
 
 #### Behaviours (Methods)
-Inherits methods from parent classes.
+* `add_damper_position(damper_position: DamperPosition)`: adds damper position (how wide the damper is opened) for a damper
+* `remove_damper_position(damper_position: DamperPosition)`: remove damper positions data from an HVAC component
+* `get_damper_positions(search_terms: Dict) -> [DamperPosition]`: searches for damper positions data
+* `get_damper_positions_by_date(from_timestamp: str, to_timestamp: str) -> [DamperPosition]`: searches for damper positions data between (inclusive) _from_timestamp_ to _to_timestamp_. If _to_timestamp_ is not provided, it searches data from _from_timestamp_ to the last data point available.
 
 ### [Duct](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/duct.py)
 The `Duct` class models various ductwork in buildings' HVAC systems.  
