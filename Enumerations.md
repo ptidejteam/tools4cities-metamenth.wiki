@@ -299,6 +299,13 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 * `INTERIOR`
 * `NONE`
 
+### [LayerRoughness](https://github.com/peteryefi/metamenth/blob/main/enumerations/layer_roughness.py)
+* `VERY_ROUGH`
+* `MEDIUM_ROUGH`
+* `ROUGH`
+* `SMOOTH`
+* `VERY_SMOOTH`
+
 ### [MaterialType](https://github.com/peteryefi/metamenth/blob/main/enumerations/material_type.py)
 * `EX_WALL_WOOD`
 * `EX_WALL_BRICK`
