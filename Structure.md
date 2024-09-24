@@ -3,7 +3,7 @@ and the relationships they have with themselves and with other entities. These e
 the spatial locations of other entities (like `Appliance`, `BuildingControlSystem`, `Sensor`, and `Actuator`) 
 and for tracking occupancy within the buildings.
 
-<img src="https://github.com/peteryefi/metamenth/assets/8558517/504ea53e-2003-42d8-98d6-eb7c5241cfd7" alt="MetamEnTh Structure" width="700" height="750">
+<img src="https://github.com/user-attachments/assets/627e4fc4-a86c-4b11-8fcf-2b397def4489" alt="MetamEnTh Structure" width="700" height="750">
 
 Figure 1.0: MetamEnTh Structure, showing the various classes and their relationships
 
