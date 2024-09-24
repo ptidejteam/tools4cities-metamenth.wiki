@@ -98,7 +98,7 @@ None
 None
 
 ### [TriggerHistory](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/trigger_history.py)
-`TriggerHistory` defines data recorded when `Actuator` are triggered.
+`TriggerHistory` defines data recorded when `Actuator` is triggered.
 
 #### Parent Class
 [AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
@@ -115,13 +115,28 @@ None
 None
 
 ### [SensorData](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/sensor_data.py)
-`SensorData` defines data recorded when `Sensor` in a built environment.
+`SensorData` defines data recorded for a `Sensor` in a built environment.
 
 #### Parent Class
 [AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
 
 ### Relationships
 * `Sensor` has a **_one-to-many_** relationship with `SensorData`.
+ 
+#### Attributes
+Same as `AbstractDataMeasure`.
+
+#### Behaviours (Methods)
+None
+
+### [DamperPosition](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/damper_position.py)
+`DamperPosition` defines data recorded for the position of `Damper`.
+
+#### Parent Class
+[AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
+
+### Relationships
+* `Damper` has a **_one-to-many_** relationship with `DamperPosition`.
  
 #### Attributes
 Same as `AbstractDataMeasure`.
