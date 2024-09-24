@@ -1,6 +1,6 @@
 MetamEnTh Subsystem has two main classes: *BuildingControlSystem* and *Appliance*, with *BuildingControlSystem* having one control system class, *HVACSystem*, in a composition (a whole-part relationship where *BuildingControlSystem* is the whole and *HVACSystem*, the part relationship. This design allows the extension and inclusion of other control systems in MetamEnTh in the future.
 
-<img src="https://github.com/user-attachments/assets/4251aa26-d275-49b4-bab1-95f375160761" alt="MetamEnTh Subsystem"/>
+<img src="https://github.com/user-attachments/assets/fc26d132-a4e7-426f-b6ac-93b63b3ed664" alt="MetamEnTh Subsystem"/>
 
 Figure 1.0: MetamEnTh Subsystem, showing the various classes and their relationships, including the HVAC building control system
 
