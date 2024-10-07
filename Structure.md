@@ -1,5 +1,5 @@
-The **Structure** of MetamEnTh consists of spatial entities such as `Building`, `Floor`, `Room`, `OpenSpace`, 
-and the relationships they have with themselves and with other entities. These entities are relevant to recording 
+The **Structure** of MetamEnTh consists of spatial entities such as `Building`, `Floor`, `Room`, and `OpenSpace` 
+and their relationships with themselves and other entities. These entities are relevant to recording 
 the spatial locations of other entities (like `Appliance`, `BuildingControlSystem`, `Sensor`, and `Actuator`) 
 and for tracking occupancy within the buildings.
 
@@ -38,6 +38,8 @@ None
 * `internal_mass`: `AbstractMeasure`, consisting of a value and unit of measurement for internal mass
 * `address`: `Address`, a class that defines the address of a building with additional attributes
 * `building_type`: `BuildingType`, a list (enumeration) of possible values of building types
+* `terrain`: `TerrainType (optional)`, the terrain of the building, e.g., SUBURBS
+* `solar_distribution`: `SolarDistributionType (optional)`, the solar distribution of the building, e.g., FULL_EXTERIOR
 * `schedulable_entity`: `SchedulableEntity (optional)`, an object that models the operational schedules of a building
 * `envelope`: `Envelope (optional)`, a class with additional attributes that define the envelope of a building
 * `floors`: `List[Floor]`, a list of floors (a class with additional attributes) of a building
@@ -45,7 +47,7 @@ None
 * `weather_stations`: `List[WeatherStation] (optional)`, a list of weather stations (a class with additional attributes) a building has
 * `zones`: `List[Zone] (optional)`, a list of various zones (a class with additional attributes) in the building
 * `control_systems`: `List[BuildingControlSystem]` a list of control systems that the building have
-* `track_state`: `bool (default is False)`, if set to true, keep tracks of value changes for building instance attributes
+* `track_state`: `bool (default is False)`, if set to true, keep track of value changes for building instance attributes
 
 
 #### Behaviours (Methods)
@@ -64,8 +66,8 @@ None
 * `get_meter_by_uid(uid: str) -> AbstractReader`: searches for a meter by its unique identifier
 * `get_meter_by_type(meter_type: MeterType) -> [AbstractReader]`: searches for meters based on the `meter_type` attribute
 * `get_meters(search_terms: Dict) -> [AbstractReader]`: searches for meters based on all meter attribute values, e.g., {'meter_type': MeterType.ELECTRICITY}
-* `get_zone_by_name(name: str) -> Zone`: searches for zone in a building given the name of the zone
-* `get_zone_by_uid(uid: str) -> Zone`: searches for zone in a building given the unique identifier of the zone
+* `get_zone_by_name(name: str) -> Zone`: searches for a zone in a building given the name of the zone
+* `get_zone_by_uid(uid: str) -> Zone`: searches for a zone in a building given the unique identifier of the zone
 * `get_zones(search_terms: Dict) -> Zone`: searches for zone in a building based on all zone attribute values, e.g., {'zone_type': ZoneType.HVAC}
 * `add_room(floor_uid: str, name: str, area: AbstractMeasure, room_type: RoomType, location: str)`: adds a room to a building floor
 * `add_open_space(floor_uid: str, name: str, area: AbstractMeasure, space_type: OpenSpaceType, location: str)`: adds an open space to a building floor
@@ -78,7 +80,7 @@ This class defines a building's outer (and inner) covering with multiple `Covers
 None
 
 ### Relationships
-An `Envelope` has a **_one-to-many_** relationship with `Cover`.
+An `Envelope` has a **_one-to-many_** relationship with a `Cover`.
 
 #### Attributes
 * `covers`: `List[Cover]`, a list of covers (e.g., wall, roof) associated with the building.
@@ -128,7 +130,7 @@ A `Layer` has a **_one-to-one_** relationship with `Material`.
 * No specific methods provided.
 
 ### [Material](https://github.com/peteryefi/metamenth/blob/main/structure/material.py)
-The `Material` class defines the material a layer in a building cover is made up of.
+The `Material` class defines the material a layer in a building cover comprises.
 
 ### Parent Class
 None
@@ -170,7 +172,7 @@ This abstract class defines attributes and methods common to all space entities:
 None. This class inherit methods from the parent class. 
 
 ### [AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
-This class defines common properties (attributes) and behaviours that are common to spaces on a building floor.
+This class defines common properties (attributes) and behaviours common to spaces on a building floor.
 It inherits all the attributes and behaviours of `AbstractSpace`. 
 
 ### Parent Class
@@ -193,7 +195,7 @@ It inherits all the attributes and behaviours of `AbstractSpace`.
 * `transducers`: `List[AbstractTransducer] (optional)`, a list of transducers associated with the floor space
 * `meter`: `Meter (optional)`, the meter in this space
 * `hvac_components`: `Union[List[AbstractHVACComponent], List[AbstractVentilationComponent]]`, the HVAC entities that are located within floor spaces
-* `energy_systems`: `[AbstractCommonEnergySystem]`, the energy systems that are located with floor spaces
+* `energy_systems`: `[AbstractCommonEnergySystem]`, the energy systems that are located within floor spaces
 
 #### Behaviours (Methods)
 * `add_adjacent_space(adjacent_space: AbstractFloorSpace)`: adds an adjacent floor space
@@ -232,7 +234,7 @@ This class defines a building's floor. The `Floor` class inherits all the proper
 * `open_spaces`: `List[OpenSpace]`, a list of open spaces on the floor
 * `rooms`: `List[Room]`, a list of rooms on the floor
 * `location`: [what word](https://what3words.com/) location of the floor
-* `height`: AbstractMeasure, the height of the floor
+* `height`: `AbstractMeasure`, the height of the floor
 
 _NB: A `Floor must have at least one `Room` or `OpenSpace.`_
 
@@ -262,7 +264,7 @@ _NB: A `Floor must have at least one `Room` or `OpenSpace.`_
 None.
 
 ### [OpenSpace](https://github.com/peteryefi/metamenth/blob/main/structure/open_space.py)
-`OpenSpace` defines open spaces e.g., corridor, on the `Floor` of a `Building`. `OpenSpace` inherits all the properties and behaviours of `AbstractFloorSpace`.
+`OpenSpace` defines open spaces, e.g., corridors, on the `Floor` of a `Building`. `OpenSpace` inherits all the properties and behaviours of `AbstractFloorSpace`.
 
 ### Parent Class
 [AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
