@@ -106,6 +106,28 @@ Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., ro
 #### Behaviours (Methods)
 None
 
+### [Controller](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/controller.py)
+The `Controoler` class models controllers that actuate specific HVAC components in a building.  
+
+#### Parent Classes
+[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+
+#### Relationships
+* `Controller` has **_one-to-many_** relationship with other `AbstractHVACComponent`
+* `Controller` has **_one-to-many_** relationship with an `Appliance`
+
+#### Attributes
+* `controller_entities`: `List[Union[AbstractHVACComponent, Appliance]]`, the HVAC entities or appliance the controller actuates, e.g., fan
+* `set_point`: ` Dict[str, AbstractMeasure]`, a dictionary that stores all the set points for the controller. For each setpoint that is added, there must be a sensor and an actuator. The key for each set point entry is the name of the sensor, a colon, and the name of the actuator. For example, set_point['sensor_name:actuator_name'] = set point value
+
+#### Behaviours (Methods)
+* `get_controller_entities(self, search_terms: Dict = None) -> [Union[AbstractHVACComponent, Appliance]]`: searches for entities actuated by the controller using attributes and their values
+* `add_set_point(self, set_point: AbstractMeasure, transducer_pair: tuple):`: adds a set point for a sensor-actuator pair to the controller
+* `get_set_point(self, sensor_name: str, actuator_name: str) -> AbstractMeasure`: gets a set point for a sensor-actuator pair
+* `remove_set_point(self, sensor_name: str, actuator_name: str)`: removes a set point for a sensor-actuator pair
+* `add_controller_entity(self, entity: Union[AbstractHVACComponent, Appliance])`: adds an entity actuated by this controller
+* `remove_controller_entity(self, entity: Union[AbstractHVACComponent, Appliance])`: removes an entity actuated by this controller
+
 ### [HVACSystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_system.py)
 The `HVACSystem` class models Heating, Ventilation, and Air-Conditioning (HVAC) systems in buildings. 
 
