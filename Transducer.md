@@ -67,8 +67,8 @@ Defined above in `AbstractTransducer`.
 
 #### Attributes
 * `set_point`: `AbstractMeasure (optional)`, the setpoint value of the actuator
-* `trigger_output`: `object`, the device or equipment which is actuated
-* `trigger_input`: `Sensor (optional)`, the sensor whose data is associated with this trigger
+* `trigger_output`: `Union[AbstractHVACComponent, Appliance]`, the device or equipment which is actuated
+* `controller`: `Controller (optional)`, the controller that triggers this actuator
 * `actuation_interval`: `float (optional)`, the interval at which actuation happens
 
 #### Behaviours (Methods)
