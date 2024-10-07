@@ -559,12 +559,26 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 * `BUILDING_INTEGRATED_PHOTOVOLTAIC_THERMAL`
 * `OTHER`
 
+### [SolarDistributionType](https://github.com/peteryefi/metamenth/blob/main/enumerations/solar_distribution_type.py)
+* `FULL_EXTERIOR`
+* `MINIMAL_SHADOWING`
+* `FULL_INTERIOR_AND_EXTERIOR`
+* `FULL_EXTERIOR_WITH_REFLECTIONS`
+* `FULL_INTERIOR_AND_EXTERIOR_WITH_REFLECTIONS`
+
 ### [TriggerType](https://github.com/peteryefi/metamenth/blob/main/enumerations/trigger_type.py)
 * `ON`
 * `OFF`
 * `OPEN`
 * `CLOSE`
 * `OPEN_CLOSE`
+
+### [TerrainType](https://github.com/peteryefi/metamenth/blob/main/enumerations/terrain_type.py)
+* `SUBURBS`
+* `COUNTRY`
+* `CITY`
+* `OCEAN`
+* `URBAN` 
 
 ### [UPSPhase](https://github.com/peteryefi/metamenth/blob/main/enumerations/ups_phase.py)
 * `SINGLE`
