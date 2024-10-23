@@ -251,6 +251,14 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 * `STEAM`
 * `OTHER`
 
+### [FCUPipeSystem](https://github.com/peteryefi/metamenth/blob/main/enumerations/fcu_pipe_system.py)
+* `TWO_PIPE`
+* `FOUR_PIPE`
+
+### [FCUType](https://github.com/peteryefi/metamenth/blob/main/enumerations/fcu_type.py)
+* `CEILING_MOUNTED`
+* `STANDALONE`
+
 ### [FilterType](https://github.com/peteryefi/metamenth/blob/main/enumerations/filter_type.py)
 * `FIBREGLASS`
 * `PLEATED`
