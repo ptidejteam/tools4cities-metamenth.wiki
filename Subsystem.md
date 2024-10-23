@@ -36,6 +36,39 @@ None
 #### Behaviours (Methods)
 None
 
+### [AirVolumeBox](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/air_volume_box.py)
+The `AirVolumeBox` class models air volume boxes in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+* `AirVolumeBox` has **_one-to-many_** relationship with `Damper`
+
+#### Attributes
+* `air_volume_type`: `AirVolumeType`, the type of air volume box, e.g., VARIABLE_AIR_VOLUME
+* `inlet_dampers`: `List[Damper]`, inlet dampers that may be installed in an air volume box
+* `has_heating_capability`: `bool (default is False)`, indicates if the air volume box has heating capability
+* `has_cooling_capability`: `bool (default is False)`, indicates if the air volume box has cooling capability
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
+
+### [Boiler](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/boiler.py)
+The `Boiler` class models boilers that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+Inherits relationships from parent classes
+
+#### Attributes
+* `category`: `BoilerCategory`, the category of boiler, e.g., LPG
+* `power_state`: `PowerState`, the power state of the boiler, e.g., OFF
+
+#### Behaviours (Methods)
+Inherits methods from parent classes.
 
 ### [BuildingControlSystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/building_control_system.py)
 This class models various control systems in a building. 
@@ -239,42 +272,6 @@ The `AbstractHVACComponent` is the parent class for all HVAC-related entities.
 * `get_status_measure_by_date(from_timestamp: str, to_timestamp: str) -> [StatusMeasure]`: searches for power status data of an HVAC component between (inclusive) _from_timestamp_ to _to_timestamp_. If _to_timestamp_ is not provided, it searches data from _from_timestamp_ to the last data point available.
 
 
-### [AirVolumeBox](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/air_volume_box.py)
-The `AirVolumeBox` class models air volume boxes in a building.  
-
-#### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
-
-#### Relationships
-* `AirVolumeBox` has **_one-to-many_** relationship with `Damper`
-
-#### Attributes
-* `air_volume_type`: `AirVolumeType`, the type of air volume box, e.g., VARIABLE_AIR_VOLUME
-* `inlet_dampers`: `List[Damper]`, inlet dampers that may be installed in an air volume box
-* `has_heating_capability`: `bool (default is False)`, indicates if the air volume box has heating capability
-* `has_cooling_capability`: `bool (default is False)`, indicates if the air volume box has cooling capability
-
-
-#### Behaviours (Methods)
-Inherits methods from parent classes.
-
-### [Boiler](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/boiler.py)
-The `Boiler` class models boilers that are parts of an HVAC system in a building.  
-
-#### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
-
-#### Relationships
-Inherits relationships from parent classes
-
-#### Attributes
-* `category`: `BoilerCategory`, the category of boiler, e.g., LPG
-* `power_state`: `PowerState`, the power state of the boiler, e.g., OFF
-
-
-#### Behaviours (Methods)
-Inherits methods from parent classes.
-
 ### [Chiller](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/chiller.py)
 The `Chiller` class models chillers that are parts of an HVAC system in a building.  
 
@@ -473,6 +470,28 @@ The `Fan` class models filters that are installed in ventilation ducts.
 
 #### Behaviours (Methods)
 Inherits methods from parent classes
+
+### [FanCoilUnit](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/fan_coil_unit.py)
+The `FanCoilUnit` class models fan coil units that are parts of an HVAC system in a building.  
+
+#### Parent Classes
+[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+
+#### Relationships
+* `FanCoilUnit` has a **_one-to-one_** relationship with `HeatExchanger`
+* `FanCoilUnit` has a **_one-to-one_** relationship with `Fan`
+
+#### Attributes
+* `heat_exchanger`: `HeatExchanger`, the heat exchanger that forms part of the fan coil unit
+* `fan`: `Fan`, the fan that forms part of the fan coil unit (FCU)
+* `fcu_type`: `FCUType`, the type of fan coil unit
+* `fcu_pipe_system`: `FCUPipeSystem`, the fan coil unit pipe system, e.g., FCUPipeSystem.TWO_PIPE
+* `is_ducted`: `bool (default is True)` indicates if the FCU is connected to ventilation ducts
+
+
+#### Behaviours (Methods)
+Inherits methods from parent classes
+
 
 ### [HeatExchanger](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/heat_exchanger.py)
 The `HeatExchanger` class models heat exchangers that are parts of an HVAC system in a building.  
