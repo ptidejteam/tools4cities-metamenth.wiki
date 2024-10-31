@@ -3,7 +3,7 @@
 ## Classes and Their Relationships
 All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
-### [WeatherStation](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/weather_station.py)
+### [WeatherStation](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/weather_station.py)
 This class defines weather stations that measure the outdoor environment condition of buildings. 
 #### Parent Class
 None
@@ -22,11 +22,11 @@ None
 * `get_weather_data(search_terms: Dict) -> [WeatherData]`: search for weather data based on attributes and their values
 * `get_weather_data_by_date(from_timestamp: str, to_timestamp: str = None) -> [WeatherData]`: fetches weather data between (inclusive) _from_timestamp_ to _to_timestamp_. If _to_timestamp_ is not provided, it searches weather data from _from_timestamp_ to the last data point available.
 
-### [Meter](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/meter.py)
+### [Meter](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/meter.py)
 `Meter` defines the various meters in different locations and entities of a `Building`. 
 
 #### Parent Class
-[AbstractReader](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_reader.py)
+[AbstractReader](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/interfaces/abstract_reader.py)
 
 #### Relationships
 * Spaces of a floor (`AbstractFloorSpace`) have a **_one-to-one_** relationship with `Meter`. 
@@ -49,11 +49,11 @@ None
 * `get_meter_measures(self, search_terms: Dict = None) -> [MeterMeasure]`: searches meter data based on attributes and their values.
 * `get_meter_measure_by_date(from_timestamp: str, to_timestamp: str = None) ->[MeterMeasure]`: fetches meter data between (inclusive) _from_timestamp_ to _to_timestamp_. If _to_timestamp_ is not provided, it searches meter data from _from_timestamp_ to the last data point available.
 
-### [MeterMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/meter_measure.py)
+### [MeterMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/meter_measure.py)
 `MeterMeasure` defines data recorded by meters in a building.
 
 #### Parent Class
-[AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
+[AbstractDataMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/interfaces/abstract_data_measure.py)
 
 ### Relationships
 * `Meter` has a **_one-to-many_** relationship with `MeterMeasure`.
@@ -64,8 +64,8 @@ Same as `AbstractDataMeasure`.
 #### Behaviours (Methods)
 None
 
-### [AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
-This class defines data that various `Meter` and `Sensor` record. [MeterMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/meter_measure.py) and [SensorData](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/sensor_data.py) are `AbstractDataMeasure`. 
+### [AbstractDataMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/interfaces/abstract_data_measure.py)
+This class defines data that various `Meter` and `Sensor` record. [MeterMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/meter_measure.py) and [SensorData](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/sensor_data.py) are `AbstractDataMeasure`. 
 
 #### Parent Class
 None
@@ -81,7 +81,7 @@ None
 #### Behaviours (Methods)
 None
 
-### [WeatherData](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/weather_data.py)
+### [WeatherData](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/weather_data.py)
 `WeatherData` defines data recorded by `WeatherStation`.
 
 #### Parent Class
@@ -97,11 +97,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [TriggerHistory](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/trigger_history.py)
+### [TriggerHistory](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/trigger_history.py)
 `TriggerHistory` defines data recorded when `Actuator` is triggered.
 
 #### Parent Class
-[AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
+[AbstractDataMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/interfaces/abstract_data_measure.py)
 
 ### Relationships
 * `Actuator` has a **_one-to-many_** relationship with `TriggerHistory`.
@@ -114,11 +114,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [SensorData](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/sensor_data.py)
+### [SensorData](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/sensor_data.py)
 `SensorData` defines data recorded for a `Sensor` in a built environment.
 
 #### Parent Class
-[AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
+[AbstractDataMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/interfaces/abstract_data_measure.py)
 
 ### Relationships
 * `Sensor` has a **_one-to-many_** relationship with `SensorData`.
@@ -129,11 +129,11 @@ Same as `AbstractDataMeasure`.
 #### Behaviours (Methods)
 None
 
-### [DamperPosition](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/damper_position.py)
+### [DamperPosition](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/damper_position.py)
 `DamperPosition` defines data recorded for the position of `Damper`.
 
 #### Parent Class
-[AbstractDataMeasure](https://github.com/peteryefi/metamenth/blob/main/measure_instruments/interfaces/abstract_data_measure.py)
+[AbstractDataMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/measure_instruments/interfaces/abstract_data_measure.py)
 
 ### Relationships
 * `Damper` has a **_one-to-many_** relationship with `DamperPosition`.
