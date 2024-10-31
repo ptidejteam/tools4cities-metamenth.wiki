@@ -11,7 +11,7 @@ Figure 2.0: MetamEnTh EnergySystem, showing classes and the methods they possess
 ## Classes and Their Relationships
 All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
-### [AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_common_energy_system.py)
+### [AbstractCommonEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_common_energy_system.py)
 This class serves as the parent class for most `EnergySystem` classes. All energy systems inherit the attributes of this class. 
  
 #### Parent Class
