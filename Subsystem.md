@@ -21,7 +21,7 @@ Figure 4.0: MetamEnTh Appliance Subsystem, showing classes and the methods they 
 ## Classes and Their Relationships
 All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
-### [AbstractSubsystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_subsystem.py)
+### [AbstractSubsystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/interfaces/abstract_subsystem.py)
 This class serves as the parent class for all subsystems. All subsystems inherit the attributes of this class. 
  
 #### Parent Class
@@ -36,11 +36,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [AirVolumeBox](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/air_volume_box.py)
+### [AirVolumeBox](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/air_volume_box.py)
 The `AirVolumeBox` class models air volume boxes in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 * `AirVolumeBox` has **_one-to-many_** relationship with `Damper`
@@ -54,11 +54,11 @@ The `AirVolumeBox` class models air volume boxes in a building.
 #### Behaviours (Methods)
 Inherits methods from parent classes.
 
-### [Boiler](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/boiler.py)
+### [Boiler](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/boiler.py)
 The `Boiler` class models boilers that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
@@ -70,10 +70,10 @@ Inherits relationships from parent classes
 #### Behaviours (Methods)
 Inherits methods from parent classes.
 
-### [BuildingControlSystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/building_control_system.py)
+### [BuildingControlSystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/building_control_system.py)
 This class models various control systems in a building. 
 #### Parent Class
-[AbstractSubsystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_subsystem.py)
+[AbstractSubsystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/interfaces/abstract_subsystem.py)
 
 #### Relationships
 * `BuildingControlSystem` has a **_one-to-one_** relationship with `HVACSystem`. 
@@ -84,12 +84,12 @@ This class models various control systems in a building.
 #### Behaviours (Methods)
 None
 
-### [Appliance](https://github.com/peteryefi/metamenth/blob/main/subsystem/appliance.py)
+### [Appliance](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/appliance.py)
 The `Appliance` class of subsystem models appliances in a building. 
 
 #### Parent Classes
-[AbstractSubsystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_subsystem.py)
-[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+[AbstractSubsystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/interfaces/abstract_subsystem.py)
+[AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_dynamic_entity.py)
 
 #### Relationships
 * `AbstractFloorSpace` has a **_one-to-many_** relationship with `Appliance`, e.g., a room can have multiple appliances
@@ -107,11 +107,11 @@ The `Appliance` class of subsystem models appliances in a building.
 #### Behaviours (Methods)
 Inherits methods from parent classes.
 
-### [AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
+### [AbstractVentilationComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/interfaces/abstract_ventilation_component.py)
 This class serves as the parent class for all ventilation-related entities. 
 
 #### Parent Classes
-[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+[AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_dynamic_entity.py)
 
 #### Relationships
 None
@@ -123,11 +123,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [BaseboardHeater](https://github.com/peteryefi/metamenth/blob/main/subsystem/baseboard_heater.py)
+### [BaseboardHeater](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/baseboard_heater.py)
 This class models baseboard heaters in buildings. 
 
 #### Parent Classes
-[AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
+[AbstractVentilationComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/interfaces/abstract_ventilation_component.py)
 
 #### Relationships
 Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., room) has **_one-to-many_** relationship with `AbstractVentilationComponent` (e.g., baseboard heater)
@@ -139,11 +139,11 @@ Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., ro
 #### Behaviours (Methods)
 None
 
-### [Controller](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/controller.py)
+### [Controller](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/controller.py)
 The `Controoler` class models controllers that actuate specific HVAC components in a building.  
 
 #### Parent Classes
-[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+[AbstractHVACComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
 
 #### Relationships
 * `Controller` has **_one-to-many_** relationship with other `AbstractHVACComponent`
@@ -161,7 +161,7 @@ The `Controoler` class models controllers that actuate specific HVAC components 
 * `add_controller_entity(self, entity: Union[AbstractHVACComponent, Appliance])`: adds an entity actuated by this controller
 * `remove_controller_entity(self, entity: Union[AbstractHVACComponent, Appliance])`: removes an entity actuated by this controller
 
-### [HVACSystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_system.py)
+### [HVACSystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_system.py)
 The `HVACSystem` class models Heating, Ventilation, and Air-Conditioning (HVAC) systems in buildings. 
 
 #### Parent Classes
@@ -177,11 +177,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [RadiantSlab](https://github.com/peteryefi/metamenth/blob/main/subsystem/radiant_slab.py)
+### [RadiantSlab](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/radiant_slab.py)
 This class models radiant slabs used in some buildings to provide additional heating. 
 
 #### Parent Classes
-[AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
+[AbstractVentilationComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/interfaces/abstract_ventilation_component.py)
 
 #### Relationships
 * Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., room) has **_one-to-many_** relationship with `AbstractVentilationComponent` (e.g., radiant slabs)
@@ -192,11 +192,11 @@ This class models radiant slabs used in some buildings to provide additional hea
 #### Behaviours (Methods)
 None
 
-### [ThermalStorage](https://github.com/peteryefi/metamenth/blob/main/subsystem/thermal_storage.py)
+### [ThermalStorage](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/thermal_storage.py)
 The `ThermalStorage` class models systems to store thermal energy in buildings. 
 
 #### Parent Classes
-[AbstractVentilationComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/interfaces/abstract_ventilation_component.py)
+[AbstractVentilationComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/interfaces/abstract_ventilation_component.py)
 
 #### Relationships
 * Inherits relationships from parent classes, e.g., `AbstractFloorSpace` (e.g., room) has **_one-to-many_** relationship with `AbstractVentilationComponent` (e.g., thermal storage)
@@ -207,7 +207,7 @@ The `ThermalStorage` class models systems to store thermal energy in buildings.
 #### Behaviours (Methods)
 None
 
-### [VentilationSystem](https://github.com/peteryefi/metamenth/blob/main/subsystem/ventilation_system.py)
+### [VentilationSystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/ventilation_system.py)
 The `VentilationSystem` class models ventilation systems with air handling units (AHU). 
 
 #### Parent Classes
@@ -228,11 +228,11 @@ None
 * `add_component(component: Union[AbstractVentilationComponent, Engine])`: adds a ventilation component to a ventilation system
 * `remove_component(component: Union[AbstractVentilationComponent, Engine])`: removes a ventilation component from a ventilation system
 
-### [AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+### [AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 The `AbstractDuctConnectedComponent` is the parent class for all entities connected to a ventilation duct.  
 
 #### Parent Classes
-[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+[AbstractHVACComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
 
 #### Relationships
 Inherits relationships from the parent class
@@ -244,11 +244,11 @@ Inherits relationships from the parent class
 #### Behaviours (Methods)
 * `add_duct(duct: Dict)`: adds ventilation duct to a ventilation component. This captures all the ventilation ducts a ventilation component is connected to
 
-### [AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+### [AbstractHVACComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
 The `AbstractHVACComponent` is the parent class for all HVAC-related entities.  
 
 #### Parent Classes
-[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+[AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_dynamic_entity.py)
 
 #### Relationships
 * `AbstractHVACComponent` has **_one-to-one_** relationship with `SchedulableEntity`
@@ -272,11 +272,11 @@ The `AbstractHVACComponent` is the parent class for all HVAC-related entities.
 * `get_status_measure_by_date(from_timestamp: str, to_timestamp: str) -> [StatusMeasure]`: searches for power status data of an HVAC component between (inclusive) _from_timestamp_ to _to_timestamp_. If _to_timestamp_ is not provided, it searches data from _from_timestamp_ to the last data point available.
 
 
-### [Chiller](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/chiller.py)
+### [Chiller](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/chiller.py)
 The `Chiller` class models chillers that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
@@ -289,11 +289,11 @@ Inherits relationships from parent classes
 #### Behaviours (Methods)
 Inherits methods from parent classes.
 
-### [CirculationPump](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/circulation_pump.py)
+### [CirculationPump](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/circulation_pump.py)
 The `CirculationPump` class models chillers that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
@@ -305,11 +305,11 @@ Inherits relationships from parent classes
 #### Behaviours (Methods)
 Inherits methods from parent classes.
 
-### [Compressor](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/compressor.py)
+### [Compressor](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/compressor.py)
 The `Compressor` class models chillers that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
@@ -320,11 +320,11 @@ Inherits relationships from parent classes
 #### Behaviours (Methods)
 Inherits methods from parent classes.
 
-### [Condenser](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/condenser.py)
+### [Condenser](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/condenser.py)
 The `Compressor` class models chillers that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+[AbstractHVACComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
@@ -338,11 +338,11 @@ Inherits relationships from parent classes
 #### Behaviours (Methods)
 Inherits methods from parent classes.
 
-### [CoolingTower](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/cooling_tower.py)
+### [CoolingTower](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/cooling_tower.py)
 The `CoolingTower` class models cooling towers that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
@@ -353,11 +353,11 @@ Inherits attributes from parent classes
 #### Behaviours (Methods)
 Inherits methods from parent classes
 
-### [Damper](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/damper.py)
+### [Damper](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/damper.py)
 The `Damper` class models dampers installed in ventilation ducts in buildings.  
 
 #### Parent Classes
-[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+[AbstractHVACComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
@@ -372,12 +372,12 @@ Inherits relationships from parent classes
 * `get_damper_positions(search_terms: Dict) -> [DamperPosition]`: searches for damper positions data
 * `get_damper_positions_by_date(from_timestamp: str, to_timestamp: str) -> [DamperPosition]`: searches for damper positions data between (inclusive) _from_timestamp_ to _to_timestamp_. If _to_timestamp_ is not provided, it searches data from _from_timestamp_ to the last data point available.
 
-### [Duct](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/duct.py)
+### [Duct](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/duct.py)
 The `Duct` class models various ductwork in buildings' HVAC systems.  
 
 #### Parent Classes
-[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
-[AbstractZonalEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_zonal_entity.py)
+[AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_dynamic_entity.py)
+[AbstractZonalEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_zonal_entity.py)
 
 #### Relationships
 * `Duct` has a **_one-to-many_** relationship with `HeatExchanger`
@@ -412,7 +412,7 @@ The `Duct` class models various ductwork in buildings' HVAC systems.
 * `get_connected_air_volume_boxes(search_terms: Dict) -> [AirVolumeBox]`: searches for air volume boxes connected to a ventilation duct based on attributes and their values
 * `get_filters(search_terms: Dict) -> [Filter]`: searches for air filters installed in a ventilation duct based on attributes and their values
 
-### [DuctConnection](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/duct_connection.py)
+### [DuctConnection](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/duct_connection.py)
 The `DuctConnection` class models various source and destination entities connected to ducts in buildings' HVAC systems.  
 
 #### Parent Classes
@@ -437,11 +437,11 @@ None
 * `get_destination_entities(search_terms: Dict) -> [AbstractHVACComponent]`: searches for HVAC components installed as destination entities based on attributes and their values
 * `get_inside_entities(search_terms: Dict) -> [AbstractHVACComponent]`: searches for HVAC components installed within a duct based on attributes and their values
 
-### [Fan](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/fan.py)
+### [Fan](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/fan.py)
 The `Fan` class models fans that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+[AbstractHVACComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
 
 #### Relationships
 * `Duct` has a **_one-to-many_** relationship with `Fan`
@@ -453,11 +453,11 @@ The `Fan` class models fans that are parts of an HVAC system in a building.
 #### Behaviours (Methods)
 Inherits methods from parent classes
 
-### [Filter](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/filter.py)
+### [Filter](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/filter.py)
 The `Fan` class models filters that are installed in ventilation ducts.  
 
 #### Parent Classes
-[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+[AbstractHVACComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
 
 #### Relationships
 * `Duct` has a **_one-to-many_** relationship with `Filter`
@@ -471,11 +471,11 @@ The `Fan` class models filters that are installed in ventilation ducts.
 #### Behaviours (Methods)
 Inherits methods from parent classes
 
-### [FanCoilUnit](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/fan_coil_unit.py)
+### [FanCoilUnit](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/fan_coil_unit.py)
 The `FanCoilUnit` class models fan coil units that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 * `FanCoilUnit` has a **_one-to-one_** relationship with `HeatExchanger`
@@ -493,11 +493,11 @@ The `FanCoilUnit` class models fan coil units that are parts of an HVAC system i
 Inherits methods from parent classes
 
 
-### [HeatExchanger](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/heat_exchanger.py)
+### [HeatExchanger](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/heat_exchanger.py)
 The `HeatExchanger` class models heat exchangers that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
@@ -509,11 +509,11 @@ Inherits relationships from parent classes
 #### Behaviours (Methods)
 Inherits methods from parent classes
 
-### [HeatPump](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/heat_pump.py)
+### [HeatPump](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/heat_pump.py)
 The `HeatPump` class models heat pumps that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 * `HeatPump` has a **_one-to-many_** relationship with `HeatExchanger`
@@ -530,11 +530,11 @@ The `HeatPump` class models heat pumps that are parts of an HVAC system in a bui
 #### Behaviours (Methods)
 * `add_heat_exchanger(heat_exchanger: HeatExchanger)`: adds a heat exchanger to a heat pump
 
-### [VariableFrequencyDrive](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/variable_frequency_drive.py)
+### [VariableFrequencyDrive](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/variable_frequency_drive.py)
 The `VariableFrequencyDrive` class models variable frequency drives that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractHVACComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
+[AbstractHVACComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_hvac_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
@@ -551,7 +551,7 @@ Inherits methods from parent classes
 The `Pump` class models pumps that are parts of an HVAC system in a building.  
 
 #### Parent Classes
-[AbstractDuctConnectedComponent](https://github.com/peteryefi/metamenth/blob/main/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
+[AbstractDuctConnectedComponent](https://github.com/ptidejteam/metamenth/tree/main/metamenth/subsystem/hvac_components/interfaces/abstract_duct_connected_component.py)
 
 #### Relationships
 Inherits relationships from parent classes
