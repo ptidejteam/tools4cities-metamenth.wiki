@@ -15,7 +15,7 @@ All classes (entities) have auto-generated IDs (UID) to uniquely identify object
 This class serves as the parent class for most `EnergySystem` classes. All energy systems inherit the attributes of this class. 
  
 #### Parent Class
-[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+[AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_dynamic_entity.py)
 
 #### Relationships
 * `AbstractCommonEnergySystem` has a **_one-to-one_** relationship with `SchedulableEntity`
@@ -29,11 +29,11 @@ This class serves as the parent class for most `EnergySystem` classes. All energ
 #### Behaviours (Methods)
 None
 
-### [AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_energy_system.py)
+### [AbstractEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_energy_system.py)
 This class serves as the parent class for renewable and non-renewable energy systems.
  
 #### Parent Class
-[AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_common_energy_system.py)
+[AbstractCommonEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/nergysystem/interfaces/abstract_common_energy_system.py)
 
 #### Relationships
 None
@@ -47,11 +47,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_electrical.py)
+### [AbstractElectrical](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_electrical.py)
 This class serves as the parent class for a subset of energy systems categorised as electricals.
  
 #### Parent Class
-[AbstractCommonEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_common_energy_system.py)
+[AbstractCommonEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_common_energy_system.py)
 
 #### Relationships
 None
@@ -62,11 +62,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [ImmobileStorageEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/storage_system/immobile_storage_energy_system.py)
+### [ImmobileStorageEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/storage_system/immobile_storage_energy_system.py)
 This class serves as the parent class for immobile storage systems.
  
 #### Parent Class
-[AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_energy_system.py)
+[AbstractEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_energy_system.py)
 
 #### Relationships
 * `ImmobileStorageEnergySystem` has a **_one-to-many_** relationship with `RenewableEnergySystem`
@@ -81,11 +81,11 @@ This class serves as the parent class for immobile storage systems.
 * `remove_renewable_energy_source(renewable_energy_source: RenewableEnergySystem)`: removes a renewable energy source from a mobile storage system
 * `get_renewable_energy_source(name: str)`: searches for an immobile storage system given its name
 
-### [MobileStorageEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/storage_system/mobile_storage_energy_system.py)
+### [MobileStorageEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/storage_system/mobile_storage_energy_system.py)
 This class serves as the parent class for mobile storage systems.
  
 #### Parent Class
-[AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_energy_system.py)
+[AbstractEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_energy_system.py)
 
 #### Relationships
 None
@@ -96,11 +96,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [Battery](https://github.com/peteryefi/metamenth/blob/main/energysystem/storage_system/battery.py)
+### [Battery](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/storage_system/battery.py)
 This class models battery energy storage systems.
  
 #### Parent Class
-[ImmobileStorageEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/storage_system/immobile_storage_energy_system.py)
+[ImmobileStorageEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/storage_system/immobile_storage_energy_system.py)
 
 #### Relationships
 None
@@ -111,11 +111,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [ElectricVehicle](https://github.com/peteryefi/metamenth/blob/main/energysystem/storage_system/electric_vehicle.py)
+### [ElectricVehicle](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/storage_system/electric_vehicle.py)
 `ElectricVehicle` class models electric vehicles as storage energy systems (e.g., for charging and/or discharging their energy).
  
 #### Parent Class
-[MobileStorageEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/storage_system/mobile_storage_energy_system.py)
+[MobileStorageEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/storage_system/mobile_storage_energy_system.py)
 
 #### Relationships
 None
@@ -128,11 +128,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [SuperCapacitor](https://github.com/peteryefi/metamenth/blob/main/energysystem/storage_system/super_capacitor.py)
+### [SuperCapacitor](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/storage_system/super_capacitor.py)
 The `SuperCapacitor` class models supercapacitors in built environments.
  
 #### Parent Class
-[ImmobileStorageEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/storage_system/immobile_storage_energy_system.py)
+[ImmobileStorageEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/storage_system/immobile_storage_energy_system.py)
 
 #### Relationships
 None
@@ -143,11 +143,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [Alternator](https://github.com/peteryefi/metamenth/blob/main/energysystem/electricals/alternator.py)
+### [Alternator](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/electricals/alternator.py)
 The `Alternator` class models electrical alternators in built environments.
  
 #### Parent Class
-[AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_electrical.py)
+[AbstractElectrical](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_electrical.py)
 
 #### Relationships
 None
@@ -158,11 +158,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [AutomaticTransferSwitch](https://github.com/peteryefi/metamenth/blob/main/energysystem/electricals/automatic_transfer_switch.py)
+### [AutomaticTransferSwitch](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/electricals/automatic_transfer_switch.py)
 The `AutomaticTransferSwitch` class models automatic transfer switches (ATS) in built environments.
  
 #### Parent Class
-[AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_electrical.py)
+[AbstractElectrical](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_electrical.py)
 
 #### Relationships
 None
@@ -176,11 +176,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [UninterruptiblePowerSupply](https://github.com/peteryefi/metamenth/blob/main/energysystem/electricals/uninterruptible_power_supply.py)
+### [UninterruptiblePowerSupply](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/electricals/uninterruptible_power_supply.py)
 The `UninterruptiblePowerSupply` class models uninterruptible power supplies (UPS) in built environments.
  
 #### Parent Class
-[AbstractElectrical](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_electrical.py)
+[AbstractElectrical](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_electrical.py)
 
 #### Relationships
 * `UninterruptiblePowerSupply` has a **_one-to-many_** relationship with `ImmobileStorageEnergySystem`
@@ -197,11 +197,11 @@ The `UninterruptiblePowerSupply` class models uninterruptible power supplies (UP
 * `remove_storage_system(storage_system: ImmobileStorageEnergySystem)`: removes a storage system from a UPS
 * `get_storage_system_by_name(name) -> ImmobileStorageEnergySystem`: searches for an immobile storage system given its name
 
-### [Engine](https://github.com/peteryefi/metamenth/blob/main/energysystem/engine.py)
+### [Engine](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/engine.py)
 The `Engine` class models engines that are part of HVAC and energy systems in built environments.
  
 #### Parent Class
-[NonRenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/non_renewable_energy_system.py)
+[NonRenewableEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/non_renewable_energy_system.py)
 
 #### Relationships
 None
@@ -214,11 +214,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [SolarPV](https://github.com/peteryefi/metamenth/blob/main/energysystem/solar_pv.py)
+### [SolarPV](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/solar_pv.py)
 The `SolarPV` class models solar panels that may be installed on some buildings.
  
 #### Parent Class
-[RenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/renewable_energy_system.py)
+[RenewableEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/renewable_energy_system.py)
 
 #### Relationships
 None
@@ -232,11 +232,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [WindMill](https://github.com/peteryefi/metamenth/blob/main/energysystem/wind_mill.py)
+### [WindMill](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/wind_mill.py)
 The `WindMill` class models windmills that may serve as renewable energy sources for buildings.
  
 #### Parent Class
-[RenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/renewable_energy_system.py)
+[RenewableEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/renewable_energy_system.py)
 
 #### Relationships
 None
@@ -248,11 +248,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [NonRenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/non_renewable_energy_system.py)
+### [NonRenewableEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/non_renewable_energy_system.py)
 The `NonRenewableEnergySystem` serves as the parent class for all non-renewable energy system classes in MetamEnTh.
  
 #### Parent Class
-[AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_energy_system.py)
+[AbstractEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_energy_system.py)
 
 #### Relationships
 None
@@ -263,11 +263,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [RenewableEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/renewable_energy_system.py)
+### [RenewableEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/renewable_energy_system.py)
 The `RenewableEnergySystem` serves as the parent class for all renewable energy system classes in MetamEnTh.
  
 #### Parent Class
-[AbstractEnergySystem](https://github.com/peteryefi/metamenth/blob/main/energysystem/interfaces/abstract_energy_system.py)
+[AbstractEnergySystem](https://github.com/ptidejteam/metamenth/tree/main/metamenth/energysystem/interfaces/abstract_energy_system.py)
 
 #### Relationships
 None
