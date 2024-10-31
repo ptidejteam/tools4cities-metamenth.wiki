@@ -3,7 +3,7 @@
 ## Classes and Their Relationships
 All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
-### [Zone](https://github.com/peteryefi/metamenth/blob/main/virtual/zone.py)
+### [Zone](https://github.com/ptidejteam/metamenth/tree/main/metamenth/virtual/zone.py)
 This class defines zones in a building, e.g., HVAC and Lighting zones. 
 
 #### Parent Class
@@ -39,7 +39,7 @@ None
 * `get_spaces(search_terms: Dict) -> [AbstractSpace]`: searches for spaces, e.g., rooms, in a zones based on attributes and their values
 
 
-### [AbstractZonalEntity](https://github.com/peteryefi/metamenth/blob/main/virtual/interfaces/abstract_zonal_entity.py)
+### [AbstractZonalEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/virtual/interfaces/abstract_zonal_entity.py)
 None   
 
 #### Parent Class
