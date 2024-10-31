@@ -2,7 +2,7 @@ The `DataTypes` package has classes that model custom data objects used by vario
 
 ## Classes and Their Relationships
 
-### [AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+### [AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_dynamic_entity.py)
 This is a generic parent class for all MetamEnTh classes that have transducers, e.g., sensors
 
 #### Parent Class
@@ -22,7 +22,7 @@ None
 * `get_transducers(search_terms: Dict) -> ['AbstractTransducer']`: searches for transducers based on attributes and their values
 
 
-### [AbstractMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_measure.py)
+### [AbstractMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_measure.py)
 This is a generic parent class for all measurement-related classes in MetamEnTh
 
 #### Parent Class
@@ -38,11 +38,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [AbstractRangeMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_range_measure.py)
+### [AbstractRangeMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_range_measure.py)
 This is a generic parent class for all measurements with more than one data point, e.g., min and max values
 
 #### Parent Class
-[AbstractMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_measure.py)
+[AbstractMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_measure.py)
 
 #### Relationships
 None 
@@ -55,7 +55,7 @@ None
 None
 
 
-### [Address](https://github.com/peteryefi/metamenth/blob/main/datatypes/address.py)
+### [Address](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/address.py)
 This class models the address of a building
 
 #### Parent Class
@@ -78,11 +78,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [BinaryMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/binary_measure.py)
+### [BinaryMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/binary_measure.py)
 This class models measurements with one data point
 
 #### Parent Class
-[AbstractMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_measure.py)
+[AbstractMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_measure.py)
 
 #### Relationships
 None 
@@ -93,11 +93,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [ContinuousMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/continuous_measure.py)
+### [ContinuousMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/continuous_measure.py)
 `ContinuousMeasure` models measures with two data points, e.g., minimum and maximum
 
 #### Parent Class
-[AbstractRangeMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_measure.py)
+[AbstractRangeMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_measure.py)
 
 #### Relationships
 None 
@@ -108,11 +108,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [ExponentialMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/exponential_measure.py)
+### [ExponentialMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/exponential_measure.py)
 `ExponentialMeasure` models measures with mantissa and an exponent in addition to minimum and maximum values
 
 #### Parent Class
-[AbstractRangeMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_measure.py)
+[AbstractRangeMeasure](hhttps://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_measure.py)
 
 #### Relationships
 None 
@@ -124,11 +124,11 @@ None
 #### Behaviours (Methods)
 None
 
-### [LinearMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/linear_measure.py)
+### [LinearMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/linear_measure.py)
 `LinearMeasure` models measures with minimum, maximum, and slope values
 
 #### Parent Class
-[AbstractRangeMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_measure.py)
+[AbstractRangeMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_measure.py)
 
 #### Relationships
 None 
@@ -139,7 +139,7 @@ None
 #### Behaviours (Methods)
 None
 
-### [Measure](https://github.com/peteryefi/metamenth/blob/main/datatypes/measure.py)
+### [Measure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/measure.py)
 `Measure` models the various measurement data points, e.g., minimum, maximum, slope, mantissa, exponent, and the measurement unit
 
 #### Parent Class
@@ -159,7 +159,7 @@ None
 #### Behaviours (Methods)
 None
 
-### [Point](https://github.com/peteryefi/metamenth/blob/main/datatypes/point.py)
+### [Point](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/point.py)
 `Point` models geographical coordinates with latitude and longitude values
 
 #### Parent Class
@@ -175,7 +175,7 @@ None
 #### Behaviours (Methods)
 None
 
-### [RatedDeviceMeasure](https://github.com/peteryefi/metamenth/blob/main/datatypes/rated_device_measure.py)
+### [RatedDeviceMeasure](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/rated_device_measure.py)
 `Point` models the rated device measure of entities in a building
 
 #### Parent Class
