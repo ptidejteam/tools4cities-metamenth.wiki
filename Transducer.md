@@ -3,7 +3,7 @@ Transducer is a collective term for sensor and actuators that can be found in a 
 ## Classes and Their Relationships
 All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
-### [AbstractTransducer](https://github.com/peteryefi/metamenth/blob/main/transducers/interfaces/abstract_transducer.py)
+### [AbstractTransducer](https://github.com/ptidejteam/metamenth/tree/main/metamenth/transducers/interfaces/abstract_transducer.py)
 This class defines common attributes and behaviours common to both sensors and actuators
 
 #### Parent Class
@@ -33,7 +33,7 @@ None
 * `get_data_by_date(self, from_timestamp: str, to_timestamp: str = None) -> Union[List[SensorData], List[TriggerHistory]]`: fetches transducer data between (inclusive) from_timestamp to to_timestamp. If to_timestamp is not provided, it searches the data from from_timestamp to the last data point available.
 
 
-### [Sensor](https://github.com/peteryefi/metamenth/blob/main/transducers/sensor.py?ref_type=heads)
+### [Sensor](https://github.com/ptidejteam/metamenth/tree/main/metamenth/transducers/sensor.py?ref_type=heads)
 This class defines various sensors in buildings. The `Sensor` class inherits all the attributes and behaviours of `AbstractTransducer`.
 
 #### Parent Class
@@ -56,7 +56,7 @@ Defined above in `AbstractTransducer`.
 Same as in `AbstractTransducer` (inherits the methods).
 
 
-### [Actuator](https://github.com/peteryefi/metamenth/blob/main/transducers/actuator.py)
+### [Actuator](https://github.com/ptidejteam/metamenth/tree/main/metamenth/transducers/actuator.py)
 This class defines various actuators in buildings. The `Actuator` class inherits all the attributes and behaviours of `AbstractTransducer`.
 
 #### Parent Class
