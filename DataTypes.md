@@ -2,7 +2,7 @@ The `DataTypes` package has classes that model custom data objects used by vario
 
 ## Classes and Their Relationships
 
-### [AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+### [AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
 This is a generic parent class for all MetamEnTh classes that have transducers, e.g., sensors
 
 #### Parent Class
