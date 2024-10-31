@@ -15,7 +15,7 @@ Figure 2.0: MetamEnTh Structure, showing the methods (behaviours) of various cla
 ## Classes and Their Relationships
 All classes (entities) have auto-generated IDs (UID) to uniquely identify objects created from them.
 
-### [Building](https://github.com/peteryefi/metamenth/blob/main/structure/building.py)
+### [Building](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/building.py)
 The building class models different kinds of buildings with the following attributes and behaviours (methods).
 
 ### Parent class
@@ -73,7 +73,7 @@ None
 * `add_open_space(floor_uid: str, name: str, area: AbstractMeasure, space_type: OpenSpaceType, location: str)`: adds an open space to a building floor
 
 
-### [Envelope](https://github.com/peteryefi/metamenth/blob/main/structure/envelope.py)
+### [Envelope](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/envelope.py)
 This class defines a building's outer (and inner) covering with multiple `Covers`. 
 
 ### Parent Class
@@ -90,7 +90,7 @@ An `Envelope` has a **_one-to-many_** relationship with a `Cover`.
 * `get_covers_by_uid(uid: str) -> Cover`: retrieves a cover by its unique identifier
 * `get_covers(search_terms: Dict) -> [Cover]`: retrieves covers based on specified attributes and their values
 
-### [Cover](https://github.com/peteryefi/metamenth/blob/main/structure/cover.py)
+### [Cover](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/cover.py)
 This class defines the cover that makes up the envelope of a building.
 
 ### Parent Class
@@ -108,7 +108,7 @@ A `Cover` has a **_one-to-many_** relationship with `Layer`.
 * `get_layer_by_uid(uid: str) -> Layer`: retrieves a layer by its unique identifier
 * `get_layers(search_terms: Dict) -> [Layer]`: retrieves layers based on specified attributes and their values
 
-### [Layer](https://github.com/peteryefi/metamenth/blob/main/structure/layer.py)
+### [Layer](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/layer.py)
 This class defines a layer in the cover of a building.
 
 ### Parent Class
@@ -129,7 +129,7 @@ A `Layer` has a **_one-to-one_** relationship with `Material`.
 #### Behaviours (Methods)
 * No specific methods provided.
 
-### [Material](https://github.com/peteryefi/metamenth/blob/main/structure/material.py)
+### [Material](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/material.py)
 The `Material` class defines the material a layer in a building cover comprises.
 
 ### Parent Class
@@ -152,11 +152,11 @@ None
 * No specific methods provided.
 
 
-### [AbstractSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_space.py)
+### [AbstractSpace](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/interfaces/abstract_space.py)
 This abstract class defines attributes and methods common to all space entities: `Floor`, `Room` and `OpenSpace`. 
 
 ### Parent Class
-[AbstractZonalEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_zonal_entity.py)
+[AbstractZonalEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_zonal_entity.py)
 
 ### Relationships
 * All `AbstractSpace` have **_one-to-many_** relationship with `Zone`. 
@@ -171,13 +171,13 @@ This abstract class defines attributes and methods common to all space entities:
 #### Behaviours (Methods)
 None. This class inherit methods from the parent class. 
 
-### [AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
+### [AbstractFloorSpace](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/interfaces/abstract_floor_space.py)
 This class defines common properties (attributes) and behaviours common to spaces on a building floor.
 It inherits all the attributes and behaviours of `AbstractSpace`. 
 
 ### Parent Class
-[AbstractSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_space.py)
-[AbstractDynamicEntity](https://github.com/peteryefi/metamenth/blob/main/datatypes/interfaces/abstract_dynamic_entity.py)
+[AbstractSpace](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/interfaces/abstract_space.py)
+[AbstractDynamicEntity](https://github.com/ptidejteam/metamenth/tree/main/metamenth/datatypes/interfaces/abstract_dynamic_entity.py)
 
 ### Relationships
 * All `AbstractFloorSpace` have **_one-to-many_** relationships with `AbstractFloorSpace` (a space on a floor can have another space as an adjacent space) and `AbstractTransducer`.
@@ -218,11 +218,11 @@ It inherits all the attributes and behaviours of `AbstractSpace`.
 * `remove_energy_system(self, energy_system: AbstractCommonEnergySystem)`: removes an energy system from floor spaces
 * `get_energy_systems(self, search_terms: Dict = None) -> [AbstractCommonEnergySystem]`: searches for energy systems in floor spaces based on attributes and their values
 
-### [Floor](https://github.com/peteryefi/metamenth/blob/main/structure/floor.py)
+### [Floor](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/floor.py)
 This class defines a building's floor. The `Floor` class inherits all the properties and behaviours from `AbstractSpace`. 
 
 ### Parent Class
-[AbstractSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_space.py)
+[AbstractSpace](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/interfaces/abstract_space.py)
 
 ### Relationships
 * `Floor` has a **_one-to-many_** relationship with `Room` and a **_one-to-many_** relationship with `OpenSpace`.
@@ -250,11 +250,11 @@ _NB: A `Floor must have at least one `Room` or `OpenSpace.`_
 * `get_rooms(search_term: Dict) -> [Room]`: Retrieves rooms based on attribute values
 * `get_open_spaces(search_term: Dict) -> [OpenSpace]`: Retrieves open spaces based on attribute values
 
-### [Room](https://github.com/peteryefi/metamenth/blob/main/structure/room.py)
+### [Room](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/room.py)
 `Room` defines a room on the `Floor` of a `Building`. `Room` inherits all the properties and behaviours of `AbstractFloorSpace`. 
 
 ### Parent Class
-[AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
+[AbstractFloorSpace](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/interfaces/abstract_floor_space.py)
 
 #### Attributes
 * `name`: `string`, the name of the room
@@ -263,11 +263,11 @@ _NB: A `Floor must have at least one `Room` or `OpenSpace.`_
 #### Behaviours (Methods)
 None.
 
-### [OpenSpace](https://github.com/peteryefi/metamenth/blob/main/structure/open_space.py)
+### [OpenSpace](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/open_space.py)
 `OpenSpace` defines open spaces, e.g., corridors, on the `Floor` of a `Building`. `OpenSpace` inherits all the properties and behaviours of `AbstractFloorSpace`.
 
 ### Parent Class
-[AbstractFloorSpace](https://github.com/peteryefi/metamenth/blob/main/structure/interfaces/abstract_floor_space.py)
+[AbstractFloorSpace](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/interfaces/abstract_floor_space.py)
 
 #### Attributes
 * `space_type`: `OpenSpaceType`, the type of open space
