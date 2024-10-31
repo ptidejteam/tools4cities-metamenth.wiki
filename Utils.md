@@ -1,7 +1,7 @@
 The `Utils` package in MetamEnTh serves as a collection of utility classes and methods designed to support various operations and functionalities required by other entities within the system. These utility methods encapsulate common, reusable logic, promoting code reusability, maintainability, and modularity throughout MetamEnTh. 
 
 
-### [EntityInsert](https://github.com/peteryefi/metamenth/blob/main/utils/entity_insert.py)
+### [EntityInsert](https://github.com/ptidejteam/metamenth/tree/main/metamenth/utils/entity_insert.py)
 This class provides utility methods for adding entities to other entities that have a _one-to-many_ relationship with the class of the entity being added
  
 #### Parent Class
@@ -18,7 +18,7 @@ None
 * `insert_building_entity(entity_list, entity, entity_type, entity_object)`: this utility method adds an entity to another entity, e.g., adding a room to a floor, adding a sensor to a room, etc.
 * `_insert_unique(name: str)`: this method is used by `insert_building_entity` when the entity to be added to another entity has to be unique
 
-### [EntityRemover](https://github.com/peteryefi/metamenth/blob/main/utils/entity_remover.py)
+### [EntityRemover](https://github.com/ptidejteam/metamenth/tree/main/metamenth/utils/entity_remover.py)
 This class provides utility methods for removing entities from other entities that have a _one-to-many_ relationship with the class of the entity being removed
  
 #### Parent Class
@@ -33,7 +33,7 @@ None
 #### Behaviours (Methods)
 * `remove_building_entity(building_entity_list, entity, entity_type, entity_object)`: this utility method removes an entity from another entity, e.g., a room from a floor, a damper from a duct
 
-### [StructureEntitySearch](https://github.com/peteryefi/metamenth/blob/main/utils/search/structure_entity_search.py)
+### [StructureEntitySearch](https://github.com/ptidejteam/metamenth/tree/main/metamenth/utils/search/structure_entity_search.py)
 This class provides utility methods to search for entities that have a _many-to-one_ relationship with the class of the entity they are an attribute of
  
 #### Parent Class
@@ -53,7 +53,7 @@ None
 * `search_structure_entity(entity_list, search_field, search_value)`: searches for entities using a single attribute and its corresponding value
 
 
-### [StructureSearch](https://github.com/peteryefi/metamenth/blob/main/utils/search/structure_search.py)
+### [StructureSearch](https://github.com/ptidejteam/metamenth/tree/main/metamenth/utils/search/structure_search.py)
 The `StructureSearch` class provides utility methods to search for structure-related entities.
  
 #### Parent Class
