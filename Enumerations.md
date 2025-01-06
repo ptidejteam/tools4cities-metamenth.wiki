@@ -117,6 +117,12 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 * `FLOOR_SPACE`
 * `ENERGY_SYSTEM`
 
+### [BuildingOrientation](https://github.com/ptidejteam/metamenth/tree/main/metamenth/enumerations/building_orientation.py)
+* `NORTH`
+* `SOUTH`
+* `WEST`
+* `EAST`
+
 ### [BuildingType](https://github.com/ptidejteam/metamenth/tree/main/metamenth/enumerations/building_type.py)
 * `COMMERCIAL`
 * `NON_COMMERCIAL`
