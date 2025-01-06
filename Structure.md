@@ -110,6 +110,8 @@ A `Cover` has a **_one-to-many_** relationship with `Layer`.
 * `add_layer(layer: Layer)`: adds a layer (e.g., external wall) to the building cover
 * `get_layer_by_uid(uid: str) -> Layer`: retrieves a layer by its unique identifier
 * `get_layers(search_terms: Dict) -> [Layer]`: retrieves layers based on specified attributes and their values
+* `add_neighbours(cover: Cover, neighbour_type: str)`: adds a neighbour to a cover
+* `get_neighbour(neighbour_type: str) -> Union[str, None]`: returns the UID of a neighbour cover
 
 ### [Layer](https://github.com/ptidejteam/metamenth/tree/main/metamenth/structure/layer.py)
 This class defines a layer in the cover of a building.
