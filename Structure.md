@@ -101,6 +101,9 @@ A `Cover` has a **_one-to-many_** relationship with `Layer`.
 
 #### Attributes
 * `cover_type`: `CoverType`, the type of building cover
+* `building_orientation`: `BuildingOrientation`, the direction of the buiilding for the defined cover, e.g., BuildingOrientation.NORTH
+* `floor_number`: `int`: the floor where the cover is located
+* `neighbours`: `Dict`: defines the neighbour covers that sorround a cover
 * `layers`: `List[Layer]`, a list of layers (e.g., external wall) in the building cover
 
 #### Behaviours (Methods)
