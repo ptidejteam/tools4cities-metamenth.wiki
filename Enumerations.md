@@ -330,6 +330,7 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 * `EX_WALL_FIBRE_CEMENT`
 * `EX_WALL_GYPSUM_BOARD`
 * `ROOF_STEEL`
+* `ROOF_VEGETATION`
 * `ROOF_ALUMINIUM`
 * `ROOF_COPPER`
 * `ROOF_ZINC`
@@ -345,6 +346,7 @@ All enumerations inherit from the [AbstractEnum](https://github.com/peteryefi/me
 * `WIN_DOOR_FIBREGLASS`
 * `WIN_DOOR_ALUMINIUM`
 * `WIN_DOOR_WINDOW_GAS`
+* `WIN_DOOR_GLAZING`
 * `IN_WALL_FIBREGLASS`
 * `IN_WALL_FIRE_PROOF_GYPSUM_BOARD`
 * `IN_WALL_ORDINARY_GYPSUM_BOARD`
